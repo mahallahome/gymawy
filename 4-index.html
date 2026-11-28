@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html data-theme="dark" lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src data:; media-src blob: mediastream:; connect-src https://world.openfoodfacts.org https://gipkthnbydelqnfwpjao.supabase.co; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>جيماوي – By Mohamed Elmasry</title>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f2f1ec;--card:#fff;--ink:#17231d;--mute:#6a756f;--line:#d9d8d0;--acc:#c8402b;--accfg:#fff;--soft:#e9e8e1;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#101814;--card:#18231d;--ink:#ecebe4;--mute:#97a39c;--line:#2b3a32;--acc:#e5654f;--accfg:#101814;--soft:#202e26}}
+:root[data-theme="dark"]{--bg:#101814;--card:#18231d;--ink:#ecebe4;--mute:#97a39c;--line:#2b3a32;--acc:#e5654f;--accfg:#101814;--soft:#202e26}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Tajawal,Tahoma,Arial,sans-serif;line-height:1.6}
+main{max-width:560px;margin:0 auto;padding:20px 16px 40px}
+h1{font-size:30px;font-weight:800;margin:4px 0 2px}
+h2{font-size:18px;font-weight:800;margin:0 0 10px}
+p.sub{color:var(--mute);margin:0 0 16px}
+.tabs{display:flex;gap:6px;background:var(--soft);padding:4px;border-radius:12px;margin-bottom:16px}
+.tabs button{flex:1;border:0;background:none;color:var(--mute);font:inherit;font-weight:500;padding:9px;border-radius:9px;cursor:pointer}
+.tabs button.on{background:var(--card);color:var(--ink);font-weight:800}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:12px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+label{display:block;font-size:14px;color:var(--mute)}
+input,select{width:100%;margin-top:3px;padding:10px;font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:9px}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.btn{width:100%;margin-top:14px;padding:13px;border:0;border-radius:11px;background:var(--acc);color:var(--accfg);font:inherit;font-weight:800;font-size:16px;cursor:pointer}
+.btn.sm{width:auto;margin:0;padding:6px 12px;font-size:13px;background:var(--soft);color:var(--ink);font-weight:500}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;text-align:center}
+.stats b{display:block;font-size:24px;font-weight:800;line-height:1.2}
+.stats span{font-size:12px;color:var(--mute)}
+.stats .p b{color:var(--acc)}
+.meal-h{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
+.meal-h small{color:var(--mute)}
+.it{display:flex;justify-content:space-between;gap:8px;padding:7px 0;border-top:1px solid var(--line);font-size:15px}
+.it em{font-style:normal;color:var(--mute);font-size:12px}
+.it .r{text-align:left;white-space:nowrap;font-size:13px;color:var(--mute)}
+.note{font-size:12px;color:var(--mute);margin-top:12px}
+.hide{display:none}
+.x{border:0;background:none;color:var(--acc);font-size:18px;cursor:pointer;padding:0 6px}
+.row{display:flex;gap:8px;align-items:end}
+.row>*{flex:1}.row>.w{flex:0 0 84px}
+.acc summary{cursor:pointer;font-weight:800;font-size:17px}
+.acc[open]>summary{margin-bottom:8px}
+.acc h3{font-size:15px;font-weight:800;margin:12px 0 2px}
+.acc p{margin:2px 0 6px;font-size:15px}
+.acc ul,.acc ol{margin:4px 0;padding-inline-start:20px;font-size:15px}
+.acc li{margin-bottom:6px}
+.warn{background:var(--soft);border-radius:10px;padding:10px;margin-top:12px;font-weight:800;font-size:14px}
+.sub-d{border-top:1px solid var(--line);padding:8px 0}
+.sub-d summary{font-size:16px;margin:0}
+.sub-d[open]>summary{margin-bottom:6px}
+.by{direction:ltr;text-align:right;color:var(--mute);font-size:13px;margin:0 0 8px}
+.foot{text-align:center;margin-top:22px}
+.lnk{background:none;border:0;color:var(--mute);font:inherit;font-size:13px;text-decoration:underline;cursor:pointer;padding:4px 8px}
+.btn.out{background:var(--soft);color:var(--ink);font-weight:500;margin-top:10px}
+.sk{stroke:var(--ink);fill:none;stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
+.hd{fill:var(--bg);stroke:var(--ink);stroke-width:4}
+.wt{stroke:var(--acc);fill:none;stroke-width:4}
+.wd{fill:var(--acc)}
+.gr{stroke:var(--line);stroke-width:2}
+.bn{stroke:var(--line);stroke-width:8;stroke-linecap:round}
+.tx{fill:var(--mute);font-size:11px;font-family:inherit}
+.exc{border-top:1px solid var(--line);padding:10px 0}
+.exc svg{width:100%;height:auto;display:block;margin:4px 0}
+.exc h3{margin:0 0 2px}
+.tag{font-size:11px;background:var(--soft);padding:1px 8px;border-radius:99px;color:var(--mute);font-weight:500}
+.acc a{color:var(--acc)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
+.chip{border:1px solid var(--line);background:var(--bg);color:var(--ink);font:inherit;font-size:13px;padding:5px 10px;border-radius:99px;cursor:pointer}
+.chat{max-height:340px;overflow-y:auto;display:flex;flex-direction:column}
+.b{max-width:88%;padding:8px 12px;border-radius:12px;margin:4px 0;font-size:15px}
+.bu{background:var(--acc);color:var(--accfg);align-self:flex-start}
+.bc{background:var(--soft);align-self:flex-end}
+.wl{stroke:var(--acc);fill:none;stroke-width:2.5;stroke-linejoin:round;stroke-linecap:round}
+.wp{fill:var(--acc)}
+#wch svg{width:100%;height:auto;display:block;margin:8px 0}
+.tabs{overflow-x:auto}.tabs button{flex:1 0 auto;white-space:nowrap;padding:9px 12px}
+:root{--bg:#f2f6f3;--card:#fff;--ink:#13241d;--mute:#586a62;--line:#d8e3dd;--acc:#0a846a;--accfg:#fff;--soft:#e4eee9;--hi:#e07b1a}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0d1613;--card:#142019;--ink:#e7f0ec;--mute:#93a79d;--line:#24352d;--acc:#34d3a4;--accfg:#06251b;--soft:#1b2b24;--hi:#ffb35c}}
+:root[data-theme="dark"]{--bg:#0d1613;--card:#142019;--ink:#e7f0ec;--mute:#93a79d;--line:#24352d;--acc:#34d3a4;--accfg:#06251b;--soft:#1b2b24;--hi:#ffb35c}
+.card{border-radius:16px;box-shadow:0 1px 2px rgba(0,0,0,.04),0 8px 24px rgba(0,0,0,.05)}
+.stats .p b{color:var(--hi)}
+.wt{stroke:var(--hi)}.wd{fill:var(--hi)}
+.hdr{display:flex;justify-content:space-between;align-items:center}.hb{display:flex;gap:6px}
+.tg{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;padding:6px 10px;font:inherit;font-size:13px;cursor:pointer}
+.pb{font-style:normal;font-size:9px;font-weight:800;background:var(--hi);color:#fff;border-radius:6px;padding:1px 5px;margin-inline-end:4px;vertical-align:middle}
+body.pro-on .lockbc{display:none}body.pro-off .pro{display:none}body.pro-on .paywall{display:none}
+.paywall{border-color:var(--acc)}
+.exc svg.an,.exc svg.st{background:linear-gradient(160deg,var(--soft),var(--card));border-radius:14px}
+.exc svg.an{max-width:240px;margin:8px auto}
+.exc svg.st{display:none}
+@media (prefers-reduced-motion:reduce){.exc svg.an{display:none}.exc svg.st{display:block}}
+.yt{display:inline-flex;align-items:center;gap:6px;background:var(--acc);color:var(--accfg)!important;padding:7px 14px;border-radius:99px;font-size:14px;font-weight:500;text-decoration:none}
+.yt::before{content:"\25B6";font-size:10px}
+html[dir=ltr] .by{text-align:left}
+html[dir=ltr] .bu{align-self:flex-end}html[dir=ltr] .bc{align-self:flex-start}
+html[dir=ltr] body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Tajawal,sans-serif}
+html[dir=ltr] .it .r{text-align:right}
+svg.an{display:block;width:100%;max-width:230px;margin:8px auto;background:linear-gradient(160deg,var(--soft),var(--card));border-radius:14px}
+.has-an .yt,.has-an p:has(.yt){display:none}
+.hero{position:relative;margin:-20px -16px 16px;padding:64px 20px 26px;min-height:210px;overflow:hidden;border-radius:0 0 28px 28px;color:#fff;background:#0b1f18;box-shadow:0 14px 34px rgba(0,0,0,.28)}
+.hero-bg{position:absolute;inset:0;width:100%;height:100%}
+html[dir=ltr] .hero-bg{transform:scaleX(-1)}
+.hero .fl{animation:flt 6s ease-in-out infinite}
+@keyframes flt{50%{transform:translateY(-7px)}}
+@media (prefers-reduced-motion:reduce){.hero .fl{animation:none}}
+.hero .hb{position:absolute;top:14px;inset-inline-end:14px;z-index:2}
+.hero .tg{background:rgba(255,255,255,.12);color:#fff;border-color:rgba(255,255,255,.28);backdrop-filter:blur(6px)}
+.hero-t{position:relative;z-index:1;text-align:start;margin-top:44px}
+.hero h1{margin:0;font-size:46px;line-height:1.1;color:#fff;text-shadow:0 3px 18px rgba(0,0,0,.55)}
+.hero .by{display:block;margin:4px 0 0;color:rgba(255,255,255,.75);font-size:14px;letter-spacing:.3px}
+.lv{font-size:11px;font-weight:700;padding:1px 8px;border-radius:99px;margin-inline-start:6px;white-space:nowrap}
+.lv1{background:rgba(52,211,164,.18);color:var(--acc)}.lv2{background:rgba(255,179,92,.22);color:var(--hi)}.lv3{background:rgba(224,64,64,.16);color:#d64545}
+.mt{font-size:12px;font-weight:500;color:var(--mute)}.tgt{font-size:13px;color:var(--mute)}
+.lib{padding-inline-start:18px}.lib li{margin-bottom:9px}.acc h4{margin:12px 0 4px;font-size:14px;color:var(--acc)}
+.zold{fill:none;stroke:var(--ink);stroke-linecap:round;stroke-linejoin:round}
+.zf{fill:none;stroke:#e0ac88;stroke-linecap:round;stroke-linejoin:round}
+.zf2{fill:none;stroke:#c99673;stroke-linecap:round;stroke-linejoin:round}
+.zsh{fill:none;stroke:#2f4a63;stroke-linecap:round;stroke-linejoin:round}
+.zhd{fill:#e0ac88}
+.zh{stroke:var(--hi,#e5654f);fill:var(--hi,#e5654f);stroke-linecap:round}
+.zw{fill:var(--hi,#e5654f);stroke:var(--ink);stroke-width:2.4}
+.zw2{fill:none;stroke:rgba(255,255,255,.55);stroke-width:1.6}
+.zk{fill:var(--ink)}
+.zb{stroke:var(--line);fill:var(--line)}
+.zs{fill:var(--ink);opacity:.1}
+svg.lz{flex:0 0 132px;width:132px;height:147px;background:linear-gradient(160deg,var(--soft),var(--card));border:1px solid var(--line);border-radius:14px}
+ul.lib{list-style:none;padding:0;margin:0}
+.lib li.lzl{display:flex;gap:12px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line);margin:0}
+.lib li.lzl:last-child{border-bottom:0}
+.lib li.lzl>div{flex:1;min-width:0}
+/* UI option A: midnight navy + soft gold */
+:root:root:root{--bg:#0b1020;--card:#131a2e;--ink:#eef1f8;--mute:#8e99b3;--line:#232d49;--acc:#d6b46a;--accfg:#0b1020;--soft:#1a2340;--hi:#d6b46a}
+body{font-family:Tajawal,"Segoe UI",Tahoma,Arial,sans-serif;letter-spacing:.1px}
+.hero{background:linear-gradient(160deg,#101a38 0%,#0b1020 60%,#1b1630 100%)!important;box-shadow:0 18px 40px rgba(0,0,0,.45)!important}
+.hero-bg{opacity:.55;filter:hue-rotate(60deg) saturate(.5)}
+.hero h1{font-size:44px;letter-spacing:-.5px;text-shadow:none!important;background:linear-gradient(90deg,#f3dfae,#d6b46a);-webkit-background-clip:text;background-clip:text;color:transparent!important}
+.tabs{display:grid!important;grid-template-columns:repeat(6,1fr);gap:2px!important;padding:4px!important;border-radius:14px!important;overflow:visible!important;background:var(--card)!important;border:1px solid var(--line)}
+.tabs button{flex:none!important;padding:9px 1px!important;font-size:12.5px!important;white-space:normal!important;line-height:1.25;border-radius:10px!important;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:44px}
+.tabs button.on{background:var(--acc)!important;color:var(--accfg)!important}
+.tabs .pb{font-size:8px!important;padding:0 4px!important;border-radius:6px;margin:0!important}
+.card{border-radius:18px!important;border:1px solid var(--line)!important;box-shadow:0 8px 24px rgba(0,0,0,.28);padding:18px!important}
+.btn{background:linear-gradient(180deg,#e2c37d,#c9a455)!important;color:#0b1020!important;border-radius:14px!important;box-shadow:0 8px 20px rgba(214,180,106,.25)}
+input,select{background:var(--soft)!important;border-radius:12px!important;border:1px solid var(--line)!important}
+.stats b{color:var(--ink)} .stats .p b{color:var(--acc)}
+#zspd{background:var(--card)!important;border-color:var(--acc)!important;color:var(--acc)!important}
+svg.lz,svg.an{background:linear-gradient(160deg,#1a2342,#131a2e)!important;border-color:var(--line)!important}
+
+.hero .tg2{margin-top:4px;font-size:13px;letter-spacing:.4px;opacity:.85;color:#fff}
+.hero-t{margin-top:48px!important}
+.hero .by{opacity:.55!important;font-size:12px!important;margin-top:6px!important}
+.hero .hero-bg{opacity:1!important;filter:none!important}
+.lib h4,#lib h4{margin:14px 0 4px;padding:4px 12px;border-radius:10px;background:var(--soft);color:var(--acc);font-size:14px;display:inline-block}
+ul.lib li{border-radius:14px}
+.pw{padding:2px}.pwh{text-align:center;margin-bottom:10px}.pwh h2{margin:6px 0 2px;font-size:22px}.pwh p{margin:0;color:var(--mute);font-size:13px}
+.pwb{display:inline-block;background:linear-gradient(135deg,#f0d38d,#c9a55a);color:#0b1020;font-weight:800;font-size:12px;letter-spacing:1.5px;padding:3px 12px;border-radius:20px}
+.pwf{list-style:none;margin:10px 0;padding:0}.pwf li{padding:6px 26px 6px 0;position:relative;font-size:14px}.pwf li:before{content:"✓";position:absolute;right:0;color:var(--acc);font-weight:800}
+.pwp{display:flex;gap:10px;margin:12px 0}.pwp button{flex:1;background:var(--soft);border:1.5px solid var(--line);border-radius:14px;padding:12px 6px;color:var(--ink);font-family:inherit;cursor:pointer}
+.pwp button b{display:block;font-size:16px}.pwp button span{font-size:13px;color:var(--mute)}.pwp button.on{border-color:var(--acc);background:linear-gradient(160deg,#241f3a,#1a2340)}.pwp button.on span{color:var(--acc)}
+.pws{display:flex;gap:12px;margin:14px 0;align-items:flex-start}.pws>i{flex:0 0 28px;height:28px;border-radius:50%;background:var(--acc);color:#0b1020;font-style:normal;font-weight:800;display:flex;align-items:center;justify-content:center}
+.pws>div{flex:1;min-width:0}.pws>div>b{display:block;margin-bottom:6px}
+.pwpay{display:flex;justify-content:space-between;background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:9px 12px;margin:5px 0;font-size:13px}.pwpay b{color:var(--acc)}
+.pws input{width:100%;margin:6px 0;box-sizing:border-box;text-align:center;letter-spacing:2px}.pwwa{display:block;text-align:center;text-decoration:none}
+.pwp s{opacity:.6;margin-left:4px}.pwp em{display:block;font-style:normal;font-size:11px;color:#7fd6a3;margin-top:3px}.pws .row{display:flex;gap:8px}.pws .row .btn{flex:1}
+.pwp button{position:relative;padding-top:18px}.pwrib{position:absolute;top:-10px;right:50%;transform:translateX(50%);background:linear-gradient(135deg,#43d98a,#1fa764);color:#04220f;font-weight:800;font-size:12px;letter-spacing:1px;padding:3px 12px;border-radius:20px;text-decoration:none;white-space:nowrap;box-shadow:0 4px 14px rgba(31,167,100,.45)}
+.pwp button b{font-family:system-ui,sans-serif;direction:ltr}.pwp button span{font-family:system-ui,sans-serif;direction:ltr;display:block}.pwp em{font-size:12px!important;font-weight:700}
+.pwpay{align-items:center;gap:8px}.pwpay b{flex:1;text-align:left;letter-spacing:1px}.pwcp{background:var(--acc);color:#0b1020;border:0;border-radius:8px;padding:6px 12px;font-weight:700;font-family:inherit;cursor:pointer}
+.pwup{display:block;border:1.5px dashed var(--acc);border-radius:12px;padding:14px;text-align:center;color:var(--acc);cursor:pointer;margin:6px 0}.pwpv{display:block;max-width:100%;max-height:200px;margin:8px auto;border-radius:10px;border:1px solid var(--line)}.pwpv.hide{display:none}
+.pw a{color:var(--acc)}.pwdone>i{background:#1fa764;color:#fff}.pwcode{margin-top:14px;border-top:1px solid var(--line);padding-top:10px}.pwcode summary{cursor:pointer;color:var(--mute);font-size:13px}.pwcode input{margin-top:8px}.err{color:#ff8f8f}
+.pwchat{margin-top:16px;border-top:1px solid var(--line);padding-top:12px}.pwch{font-weight:700;margin-bottom:8px;color:var(--acc)}
+.pwchips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}.pwchips button{background:var(--soft);border:1px solid var(--line);color:var(--ink);border-radius:16px;padding:6px 12px;font-family:inherit;font-size:12px;cursor:pointer}
+.pwlog{max-height:260px;overflow:auto;display:flex;flex-direction:column;gap:6px}.pwmsg{padding:9px 12px;border-radius:14px;font-size:13.5px;line-height:1.6;max-width:92%}.pwmsg.bot{background:var(--soft);align-self:flex-start;border-top-right-radius:4px}.pwmsg.me{background:linear-gradient(135deg,#f0d38d,#c9a55a);color:#0b1020;align-self:flex-end}
+.pwin{display:flex;gap:8px;margin-top:8px}.pwin input{flex:1;margin:0!important;text-align:right!important;letter-spacing:0!important}.pwin button{background:var(--acc);color:#0b1020;border:0;border-radius:12px;padding:0 16px;font-weight:700;font-family:inherit;cursor:pointer}
+.eyew{position:relative;display:block}.eyew input{padding-left:42px!important}.eye .sl{display:none}.eye.on .sl{display:block}.eyew .eye{position:absolute;left:6px;top:50%;transform:translateY(-50%);width:34px;height:34px;padding:0;margin:0;border:0;background:none;font-size:18px;line-height:1;cursor:pointer;color:inherit;opacity:.8}</style>
+</head>
+<body>
+<main>
+<header class="hero"><svg class="hero-bg" viewBox="0 0 430 220" preserveAspectRatio="xMinYMid slice" aria-hidden="true"><defs><linearGradient id="hg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f3dfae"></stop><stop offset="1" stop-color="#b8923f"></stop></linearGradient><linearGradient id="hp" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f0d9a0"></stop><stop offset="1" stop-color="#a98235"></stop></linearGradient></defs><g fill="none" stroke="#d6b46a" stroke-width="1"><circle cx="105" cy="112" r="46" opacity=".5"></circle><circle cx="105" cy="112" r="72" opacity=".32"></circle><circle cx="105" cy="112" r="102" opacity=".18"></circle><circle cx="105" cy="112" r="136" opacity=".1"></circle></g><g class="fl" transform="translate(105 112) rotate(-22)"><rect x="-52" y="-5" width="104" height="10" rx="5" fill="url(#hg)"></rect><g stroke="rgba(0,0,0,.35)" stroke-width="1"><path d="M-14 -5v10M-9 -5v10M-4 -5v10M1 -5v10M6 -5v10M11 -5v10"></path></g><rect x="-50" y="-26" width="12" height="52" rx="4" fill="url(#hp)"></rect><rect x="-62" y="-19" width="10" height="38" rx="4" fill="url(#hp)" opacity=".92"></rect><rect x="38" y="-26" width="12" height="52" rx="4" fill="url(#hp)"></rect><rect x="52" y="-19" width="10" height="38" rx="4" fill="url(#hp)" opacity=".92"></rect><path d="M-46 -20v40M44 -20v40" stroke="rgba(255,255,255,.35)" stroke-width="1.4" stroke-linecap="round"></path></g></svg>
+<div class="hb"><button class="tg" id="lgb" onclick="langNext()">EN</button><button class="tg" id="thb" onclick="themeNext()" aria-label="Theme">◐</button></div>
+<div class="hero-t"><h1>جيماوي</h1><div class="tg2">تمرينك · أكلك · خطتك</div><div class="by">By: Mohamed Elmasry</div></div></header>
+<noscript><div class="card" style="border-color:var(--acc)"><b>التطبيق محتاج JavaScript عشان يشتغل.</b><br>افتح الرابط من متصفح عادي زي Chrome أو Safari، مش من معاينة الملفات أو من جوه تطبيق تاني.</div></noscript>
+<div class="tabs" role="tablist">
+<button class="on" id="t1" onclick="tab(1)">خطتي</button>
+<button id="t2" onclick="tab(2)">أوزن أكلك</button>
+<button id="t3" onclick="tab(3)">نصائح</button>
+<button id="t5" onclick="tab(6)"><i class="pb">PRO</i>أسبوعي</button>
+<button id="t6" onclick="tab(7)"><i class="pb">PRO</i>تمريني</button>
+<button id="t4" onclick="tab(5)"><i class="pb">PRO</i>مدربي</button>
+</div>
+
+<section id="v1">
+<div class="card">
+<div class="grid">
+<label>النوع<select id="sex"><option value="m">ذكر</option><option value="f">أنثى</option></select></label>
+<label>السن<input id="age" type="number" inputmode="numeric" value="25" min="14" max="80"></label>
+<label>الوزن (كجم)<input id="w" type="number" inputmode="decimal" value="75" min="35" max="200"></label>
+<label>الطول (سم)<input id="h" type="number" inputmode="numeric" value="175" min="130" max="220"></label>
+<label>النشاط<select id="act"><option value="1.375">تمرين 1–3 أيام</option><option value="1.55" selected>تمرين 4–5 أيام</option><option value="1.725">تمرين يومي ومجهود</option><option value="1.2">شبه خامل</option></select></label>
+<label>الهدف<select id="goal"><option value="cut">تنشيف</option><option value="keep">تثبيت</option><option value="bulk" selected>تضخيم</option></select></label>
+</div>
+<label style="margin-top:10px">عدد الوجبات في اليوم<select id="n"><option>3</option><option selected>4</option><option>5</option></select></label>
+<button class="btn" onclick="build()">جهّز خطتي وابدأ التحدي</button>
+</div>
+<div id="out"></div>
+<p class="note">الأرقام تقديرية (معادلة Mifflin-St Jeor) والقيم الغذائية تقريبية للأكل المطبوخ. مش بديل لاستشارة دكتور أو أخصائي تغذية، خصوصًا لو عندك مرض مزمن.</p>
+</section>
+
+<section id="v2" class="hide">
+<div class="card">
+<h2>أوزن وجبتك واعرف قيمتها الغذائية</h2>
+<div class="row">
+<label>الصنف<input id="cs" type="search" placeholder="ابحث: كشري، ملوخية، كبدة…" oninput="filt()"><select id="cf" size="5" style="margin-top:6px"></select></label>
+<label class="w">جرام<input id="cg" type="number" inputmode="numeric" value="100" min="1"></label>
+</div>
+<button class="btn" onclick="addC()">أضف للوجبة</button>
+</div>
+<button class="btn out lockbc" onclick="tab(6)"><i class="pb">PRO</i> امسح باركود منتج 🔒 للمشتركين</button><details class="card acc pro" open><summary><i class="pb">PRO</i> امسح باركود منتج</summary>
+<p class="note" style="margin-top:8px">بيجيب القيم الغذائية من قاعدة Open Food Facts المفتوحة. محتاج نت، والكاميرا بتشتغل على HTTPS وفي متصفحات بتدعمها (زي Chrome على أندرويد). بعض المنتجات المحلية ممكن تكون ناقصة.</p>
+<div class="row"><label>رقم الباركود<input id="bc" inputmode="numeric" placeholder="اكتب الرقم اللي تحت الباركود"></label><button class="btn sm" style="flex:0 0 auto;height:42px" onclick="bcLook()">دوّر</button></div>
+<button class="btn out" onclick="bcScan()">افتح الكاميرا للمسح</button>
+<video id="bcv" class="hide" playsinline muted style="width:100%;border-radius:10px;margin-top:8px"></video>
+<div id="bcr" class="note"></div></details>
+<details class="card"><summary style="cursor:pointer;font-weight:800">أضف صنف مخصص</summary>
+<p class="note" style="margin-top:8px">اكتب القيم لكل 100 جرام من علبة المنتج أو من وصفتك.</p>
+<div class="grid">
+<label style="grid-column:1/-1">اسم الصنف<input id="cuN" placeholder="اسم الصنف"></label>
+<label>سعرات<input id="cuC" type="number" inputmode="decimal" min="0"></label>
+<label>بروتين (جم)<input id="cuP" type="number" inputmode="decimal" min="0"></label>
+<label>كارب (جم)<input id="cuB" type="number" inputmode="decimal" min="0"></label>
+<label>دهون (جم)<input id="cuF" type="number" inputmode="decimal" min="0"></label>
+</div>
+<button class="btn" onclick="saveCust()">احفظ الصنف</button>
+<div id="cum" class="note"></div>
+</details>
+<div id="cout"></div>
+</section>
+<section id="v3" class="hide">
+
+<details class="card acc"><summary>المكملات الغذائية</summary>
+<p class="note">معلومات عامة بس. المكملات بتكمّل الأكل مش بتحلّ محله، ومفيش حاجة مضمون نتيجتها لكل الناس.</p>
+<h3>بروتين (واي وكازين)</h3>
+<p>بودرة بروتين من اللبن، وسيلة سهلة تكمّل بها بروتينك لو مش بتوصله من الأكل. الواي بيتهضم بسرعة والكازين أبطأ. لو اللبن بيتعبك، ممكن يناسبك نوع أيزوليت أو نباتي.</p>
+<h3>كرياتين</h3>
+<p>من أكتر المكملات اللي اتدرست، وممكن يساعد في التمارين القوية القصيرة زي الحديد. ممكن يزوّد الميه جوا العضل فالوزن يزيد شوية. النوع الأشهر هو الكرياتين مونوهيدرات. لو عندك مشكلة في الكلى لازم دكتور الأول.</p>
+<h3>فيتامين د</h3>
+<p>مهم للعظام والمناعة. الجسم بيعمله من الشمس، لكن نقصه شائع حتى في البلاد المشمسة. الأنسب تعمل تحليل الأول عشان تعرف لو محتاجه، لأن الزيادة مش أحسن وممكن تضر.</p>
+<h3>مالتي فيتامين</h3>
+<p>بيغطي الفجوات الصغيرة لو أكلك مش متنوع، لكنه مش بيبني عضل ومش بديل للأكل الطبيعي. اختار نوع واحد معروف، وماتجمعش أكتر من مكمل فيهم نفس الفيتامينات عشان ماتاخدش زيادة من غير ما تحس. اسأل دكتور لو بتاخد أدوية أو عندك حالة صحية.</p>
+<h3>فيتامين B12</h3>
+<p>مهم للأعصاب وتكوين الدم والطاقة. نقصه أشهر عند النباتيين، وكبار السن، واللي بيستخدموا أدوية معينة زي الميتفورمين. نقصه ممكن يسبب إرهاق وتنميل، فالأحسن تعمل تحليل قبل ما تاخده.</p>
+<h3>أوميجا 3 (زيت السمك)</h3>
+<p>دهون مفيدة للقلب والمخ، وأفضل مصدر ليها السمك الدهني زي السلمون والسردين. لو مابتاكلش سمك ممكن تفكر في مكمل زيت سمك، أو أوميجا 3 من الطحالب لو نباتي. لو بتاخد دوا للسيولة أو عندك عملية قريبة، اسأل دكتور الأول.</p>
+<h3>ماغنسيوم</h3>
+<p>معدن بيدخل في شغل العضلات والأعصاب والنوم، ومصادره المكسرات والبقوليات والخضار الورقي. الأدلة على إنه بيحسّن النوم أو التقلصات متفاوتة، وليه أنواع مختلفة. لو عندك مشكلة في الكلى لازم دكتور الأول.</p>
+<h3>زنك وحديد وكالسيوم</h3>
+<p>المعادن دي بتتاخد على حسب احتياجك الفعلي مش بالتخمين. الحديد بالذات ممكن يضر لو مش ناقصك، والزنك الزيادة منه ممكن تقلل امتصاص النحاس. اعمل تحليل الأول، والأكل المتنوع بيغطي الأغلب.</p>
+<h3>الكافيين والبري ووركاوت</h3>
+<p>الكافيين ممكن يزوّد التركيز والأداء في التمرين، لكنه بيأثر على النوم ونبض القلب وبيتعب ناس كتير. منتجات البري ووركاوت بتختلف في كمية الكافيين ومكوناتها، فاقرا الملصق كويس، وابعد عنها لو عندك ضغط أو مشاكل قلب أو حامل. وماتشربهاش قبل النوم بساعات.</p>
+<h3>أحماض أمينية (BCAA وEAA)</h3>
+<p>لو بروتينك اليومي كفاية من الأكل أو الواي، فالفايدة الإضافية منها غالبًا محدودة. ممكن تفيد لو بتتمرن صايم أو بروتينك قليل، لكنها مش ضرورية.</p>
+<h3>بيتا-ألانين</h3>
+<p>ممكن يقلل الإحساس بالحرقان في التمارين المتوسطة الشدة اللي بتستمر من دقيقة لعدة دقايق، والدليل على فايدته في رفع الأوزان نفسها محدود. بيسبب وخز في الجلد عند ناس كتير وده مش خطير غالبًا. التزم بالجرعة المكتوبة على المنتج.</p>
+<h3>سيترولين</h3>
+<p>حمض أميني بيدخل في الدورة الدموية. دراسات صغيرة بتقول إنه ممكن يقلل التعب شوية في التمرين، لكن النتايج متفاوتة. لو عندك ضغط واطي أو بتاخد أدوية ضغط أو قلب، اسأل دكتور.</p>
+<h3>جلوتامين</h3>
+<p>جسمك بيعمله، والأكل الغني بالبروتين بيغطي منه كتير. الأدلة على إنه بيزوّد العضل أو بيسرّع الاسترجاع عند الناس الأصحاء ضعيفة، فغالبًا مش محتاجه.</p>
+<h3>HMB</h3>
+<p>مشتق من حمض أميني. الدراسات متفاوتة، والفايدة المحتملة أوضح عند المبتدئين أو كبار السن أكتر من المتمرنين من فترة. مش بديل عن البروتين الكفاية.</p>
+<h3>إلكتروليتات وأملاح</h3>
+<p>مفيدة غالبًا لو بتتمرن ساعة أو أكتر في حر شديد أو بتعرق كتير. في التمرين العادي والميه والأكل بيكفوا. لو عندك ضغط عالي أو مشكلة في الكلى أو القلب، اسأل دكتور قبل الأملاح.</p>
+<h3>كولاجين</h3>
+<p>بروتين ناقص في بعض الأحماض الأمينية الأساسية، فمش بيحلّ محل بروتين الأكل. في دراسات بتتكلم عن المفاصل والجلد لكن الأدلة لسه محدودة ومتفاوتة.</p>
+<h3>بروبيوتيك</h3>
+<p>بكتيريا نافعة، وفايدتها بتختلف حسب النوع والسلالة، ومفيش منتج واحد يناسب الكل. الزبادي والأكل المتنوع بيدوك جزء. لو مناعتك ضعيفة أو عندك حالة مرضية، اسأل دكتور.</p>
+<h3>فيتامين سي</h3>
+<p>الخضار والفاكهة بيغطوه بسهولة. زيادته على المطلوب مش بتمنع البرد وممكن تضايق المعدة، وجرعات كبيرة جدًا ممكن تتعب. الأحسن تاخده من الأكل.</p>
+<h3>ميلاتونين</h3>
+<p>هرمون النوم، وبيتباع كمكمل في بلاد كتير. ممكن يفيد في اضطراب مواعيد النوم زي السفر، لكنه مش علاج للأرق. لازم دكتور الأول لو حامل أو بتاخد أدوية أو عندك حالة صحية، ومش للأطفال من غير إشراف.</p>
+<h3>أشواغاندا وأعشاب المكملات</h3>
+<p>بعض الدراسات الصغيرة بتتكلم عن التوتر أو القوة، لكن الأدلة لسه محدودة وجودة المنتجات بتختلف جدًا. ممكن تتعارض مع أدوية أو مع حالات زي الغدة الدرقية والحمل، فلازم دكتور الأول.</p>
+<h3>حارقات الدهون</h3>
+<p>معظمها بيعتمد على الكافيين ومنبهات، والفايدة الحقيقية منها صغيرة. بعضها ممكن يسبب خفقان وقلق وأرق ومشاكل في القلب، وبعض المنتجات فيها مكونات غير مكتوبة. الأفضل تبعد عنها، والعجز في السعرات والنشاط هما اللي بيفرقوا.</p>
+<h3>جينر (مكسّبات الوزن)</h3>
+<p>هو في الأساس سعرات وبروتين وكارب في شكل بودرة. ممكن يساعد لو صعب عليك توصل لسعراتك من الأكل، لكنه مش أحسن من وجبة عادية. بعضها فيه سكر كتير، فاقرا الملصق.</p>
+<p class="note">اختار منتج من مصدر موثوق ومكتوب عليه المكونات، وماتخلطش أكتر من مكمل من غير ما تسأل دكتور.</p>
+<div class="warn">استشر دكتور قبل الاستخدام.</div>
+</details>
+
+<details class="card acc"><summary>أكلات تقلّل تقدمك</summary>
+<p class="note">مفيش أكلة ممنوعة. المشكلة في الكمية وكام مرة بتاكلها. دي بدائل أحسن لما تكون منتظم.</p>
+<h3>مشروبات غازية وعصاير معلبة</h3><p>سكر كتير في كوباية واحدة ومبتشبعش. <b>البديل:</b> ميه، شاي أو قهوة بدون سكر، أو فاكهة كاملة.</p>
+<h3>شيبسي وسناكس الكيس</h3><p>سعرات ودهون كتير في كمية صغيرة، وسهل تكمّل الكيس كله. <b>البديل:</b> فشار مش متبّل، حفنة مكسرات، أو زبادي.</p>
+<h3>المقليات (بطاطس، فراخ بانيه، سمك مقلي)</h3><p>الزيت بيزوّد السعرات من غير شبع حقيقي. <b>البديل:</b> نفس الأكلة مشوية أو في الفرن أو الإير فاير.</p>
+<h3>الحلويات الشرقية (كنافة، بسبوسة، بقلاوة)</h3><p>سكر وسمن كتير، والقطعة الصغيرة سعراتها عالية. <b>البديل:</b> قطعة صغيرة في المناسبات، أو تمر مع زبادي، أو فاكهة.</p>
+<h3>العيش الأبيض والمعجنات بكميات كبيرة</h3><p>سهل تاكل منه كتير من غير ما تشبع. <b>البديل:</b> عيش بلدي أو توست أسمر، مع بروتين وخضار.</p>
+<h3>الأكل السريع والبرجر</h3><p>الصوص والمايونيز والزيت بيخبّوا سعرات كتير. <b>البديل:</b> ساندوتش فراخ أو تونة في البيت مع خضار.</p>
+<h3>الزيت والسمنة الزيادة في الطبيخ</h3><p>معلقة واحدة بتزوّد سعرات كتير من غير ما تحس. <b>البديل:</b> قِس الزيت بالمعلقة، واطبخ بالفرن أو السلق.</p>
+</details>
+
+<details class="card acc"><summary>أنظمة التمرين</summary>
+<label>كام يوم في الأسبوع بتتمرن؟<select id="dy" onchange="sysDraw()"><option value="2">يومين</option><option value="3">3 أيام</option><option value="4" selected>4 أيام</option><option value="5">5 أيام</option><option value="6">6 أيام</option></select></label>
+<div id="sys"></div>
+</details>
+
+<details class="card acc"><summary>تمارين كل عضلة</summary>
+<details class="sub-d" open><summary>صور التمارين الحرة (دامبل وبار)</summary>
+<p class="note" style="margin-top:4px">رسمات توضيحية مبسطة للحركة (البداية والنهاية). الدايرة الكبيرة يعني بار، والصغيرة يعني دامبل. الفورم الصح بيتعلّم مع مدرب.</p>
+<div id="exg"></div></details>
+<div id="lib"></div>
+<p class="note">ابدأ بوزن خفيف وتعلّم الفورم الأول، ولو محتاج مساعدة اسأل مدرب في الجيم. لو فيه ألم حاد أو إصابة، وقّف واسأل دكتور.</p>
+</details>
+
+</section>
+<section id="v6" class="hide"><div class="paywall card"></div><div class="pro">
+<div class="card acc"><h2>تقريري الأسبوعي</h2><div id="rp"></div></div>
+<div class="card acc"><h2>خطة أكل لأسبوع كامل</h2><p class="note" style="margin-top:0">بتتعمل حسب سعراتك وبروتينك، وفيها قايمة مشتريات.</p><button class="btn" style="margin-top:6px" onclick="weekGen()">اعمل خطة أسبوع جديدة</button><div id="wk"></div></div>
+<div class="card acc"><h2>وصفات وطرق تحضير</h2><p class="note" style="margin-top:0">الأرقام تقريبية للحصة، والأوزان للأكل المطبوخ.</p><div id="rc"></div></div>
+</div></section>
+<section id="v7" class="hide"><div class="paywall card"></div><div class="pro">
+<div class="card"><h2>تمريني</h2>
+<div class="grid"><label>أيام التمرين<select id="pdays" onchange="wkDraw()"><option>2</option><option>3</option><option selected>4</option><option>5</option><option>6</option></select></label><label>اليوم<select id="pday" onchange="wkDraw(1)"></select></label></div>
+<p class="note">اكتب الوزن وعدد التكرارات اللي عملتها لكل تمرين واحفظ، وأنا أقترحلك الوزن اللي بعده تلقائيًا.</p></div>
+<div id="wex"></div></div>
+</section>
+<section id="v5" class="hide"><div class="paywall card"></div><div class="pro">
+<div class="card">
+<h2>وزنك وتطورك</h2>
+<div class="row"><label>وزنك النهارده (كجم)<input id="wl" type="number" inputmode="decimal" step="0.1" min="30" max="250"></label><button class="btn sm" style="flex:0 0 auto;height:42px" onclick="addW()">سجّل</button></div>
+<div id="wst" class="note"></div>
+<div id="wch"></div>
+<div id="wlist"></div>
+</div>
+<div class="card">
+<h2>اسأل مدربك</h2>
+<div id="chips" class="chips"></div>
+<div id="chat" class="chat"></div>
+<div class="row" style="margin-top:8px"><input id="cq" placeholder="اكتب سؤالك…" onkeydown="if(event.key==='Enter')ask()"><button class="btn sm" style="flex:0 0 auto;height:42px" onclick="ask()">ابعت</button></div>
+<p class="note">المدرب بيرد بقواعد جاهزة حسب بياناتك وهدفك، ومش بديل لمدرب حقيقي أو دكتور.</p>
+</div>
+</div>
+</section>
+<section id="v4" class="hide">
+<div class="card"><h2>باقتك</h2><div id="plnow"></div></div>
+<details class="card acc" open><summary>عن التطبيق</summary>
+<p><b>جيماوي</b> تطبيق بسيط لأصحاب الجيم. بيحسب السعرات والبروتين اللي محتاجها حسب هدفك، ويطلّعلك وجبات بالجرامات، وفيه حاسبة وجبة ونصائح عن الأكل والتمرين.</p>
+<h3>إزاي بيحسب؟</h3>
+<p>بنستخدم معادلة Mifflin-St Jeor لتقدير احتياجك، والأرقام تقديرية. القيم الغذائية تقريبية لكل 100 جرام، وبتختلف حسب طريقة الطبخ والمنتج.</p>
+<h3>مهم تعرفه</h3>
+<p>التطبيق للمعلومات العامة بس، مش بديل للدكتور أو أخصائي التغذية أو المدرب. لو عندك مرض مزمن أو حامل أو بتتعالج من حاجة، استشر دكتور قبل أي نظام. التطبيق مش موجّه للأطفال.</p>
+<h3>صاحب التطبيق</h3>
+<p>Mohamed Elmasry · الإصدار 1.0</p><p>للدعم والتطوير: <a href="mailto:mohamedelmasry129129@gmail.com">mohamedelmasry129129@gmail.com</a> · <a href="tel:01005891879" dir="ltr">01005891879</a></p>
+</details>
+
+<details class="card acc" open><summary>سياسة الخصوصية</summary>
+<p class="note">آخر تحديث: 26 نوفمبر 2026</p>
+<h3>البيانات اللي بنحفظها</h3>
+<p>السن والنوع والوزن والطول والنشاط والهدف، والخطة والوجبات اللي حسبتها، والأصناف اللي ضفتها بنفسك، وسجل وزنك ومحادثتك مع المدرب. دي بيانات صحية، فاحنا بنتعامل معاها بحذر.</p>
+<h3>بتتحفظ فين؟</h3>
+<p>على جهازك بس، في مساحة التخزين اللي في المتصفح. مفيش حسابات، ومفيش بيانات بتتبعت لسيرفر بتاع التطبيق، ومش بنبيع أو نشارك بياناتك مع حد.</p>
+<h3>خدمات خارجية</h3>
+<p>الصفحة بتحمّل خط Tajawal من Google Fonts، فجوجل ممكن تستلم عنوان الـ IP ونوع المتصفح زي أي موقع. والصفحة مستضافة على خدمة استضافة ويب، وممكن الخدمة دي تسجّل بيانات الزيارة العادية زي أي موقع. التطبيق نفسه مفيهوش إعلانات ولا أدوات تتبع.</p>
+<p>لو استخدمت مسح الباركود، رقم الباركود بيتبعت لقاعدة Open Food Facts المفتوحة عشان تجيب القيم الغذائية.</p><h3>مسح بياناتك</h3>
+<p>تقدر تمسح كل بياناتك المحفوظة في أي وقت بالزرار تحت، أو من إعدادات المتصفح (مسح بيانات الموقع).</p>
+<button class="btn out" id="wipeBtn" onclick="wipe()">امسح كل بياناتي</button>
+<div id="wipeMsg" class="note"></div>
+<h3>لو حاجة اتغيرت</h3>
+<p>لو غيّرنا حاجة في طريقة التعامل مع البيانات، هنحدّث الصفحة دي والتاريخ اللي فوق.</p>
+<h3>تواصل</h3>
+<p>لأي سؤال عن الخصوصية، تواصل مع صاحب التطبيق: Mohamed Elmasry.</p><p>للدعم والتطوير: <a href="mailto:mohamedelmasry129129@gmail.com">mohamedelmasry129129@gmail.com</a> · <a href="tel:01005891879" dir="ltr">01005891879</a></p>
+</details>
+</section>
+<div class="foot"><button class="lnk" onclick="tab(4)">عن التطبيق</button> · <button class="lnk" onclick="tab(4)">سياسة الخصوصية</button><div class="note">© 2026 جيماوي · Mohamed Elmasry</div></div>
+</main>
+
+<script src="35-a1.js"></script><script src="37-a2.js"></script><script src="40-a3.js"></script><script src="41-a4.js"></script>
+<button id="zspd" type="button" style="display:none;position:fixed;left:12px;bottom:12px;z-index:50;padding:9px 14px;border-radius:20px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:800 13px inherit;font-family:inherit;box-shadow:0 2px 8px rgba(0,0,0,.18)">الإيقاع: بطيء</button><script>function _0x4b9f(_0x41cb67,_0x2367ad){_0x41cb67=_0x41cb67-0xc2;var _0x8c744f=_0x8c74();var _0x4b9f51=_0x8c744f[_0x41cb67];if(_0x4b9f['FhSHzR']===undefined){var _0x9b992b=function(_0x152be9){var _0xd3d4c='abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789+/=';var _0x141cc3='',_0xe39784='';for(var _0x33a769=0x0,_0x18596b,_0x49226e,_0x189a6b=0x0;_0x49226e=_0x152be9['charAt'](_0x189a6b++);~_0x49226e&&(_0x18596b=_0x33a769%0x4?_0x18596b*0x40+_0x49226e:_0x49226e,_0x33a769++%0x4)?_0x141cc3+=String['fromCharCode'](0xff&_0x18596b>>(-0x2*_0x33a769&0x6)):0x0){_0x49226e=_0xd3d4c['indexOf'](_0x49226e);}for(var _0x393412=0x0,_0x2d20ab=_0x141cc3['length'];_0x393412<_0x2d20ab;_0x393412++){_0xe39784+='%'+('00'+_0x141cc3['charCodeAt'](_0x393412)['toString'](0x10))['slice'](-0x2);}return decodeURIComponent(_0xe39784);};_0x4b9f['BYGLmn']=_0x9b992b,_0x4b9f['tcSoUP']={},_0x4b9f['FhSHzR']=!![];}var _0xba826f=_0x8c744f[0x0];_0x4b9f['wUAeXX']!==_0xba826f&&(_0x4b9f['tcSoUP']={},_0x4b9f['wUAeXX']=_0xba826f);var _0x1ec454=_0x4b9f['tcSoUP'][_0x41cb67];return _0x1ec454===undefined?(_0x4b9f51=_0x4b9f['BYGLmn'](_0x4b9f51),_0x4b9f['tcSoUP'][_0x41cb67]=_0x4b9f51):_0x4b9f51=_0x1ec454,_0x4b9f51;}function _0x8c74(){var _0x5c2d52=['mJi3ntm3mKDLwg5isq','otfeBMPcAvm','2kJyT9Mk2ke','mte3mJi4nxjeEvj6tq','nK1mvMX1va','ntC1mtaWA3HlvwPJ','2kFzHnIL2yRzGTIN2lK6ia','2lNyP9IV2yO','mZG4mZjxA1nNtxm','otqWntiXDeDpuvr6','ntC1mJa0neHXwK1HqW','mZiZmJCZnw1yr2LLta','mtb4DffYvLe','nevku1flqq','ENnWza','Dgv4DenVBNrLBNq'];_0x8c74=function(){return _0x5c2d52;};return _0x8c74();}(function(_0x25fee3,_0x5e8418){var _0x1003d=_0x4b9f,_0x3cbb40=_0x25fee3();while(!![]){try{var _0xe26bb2=-parseInt(_0x1003d(0xc3))/0x1+-parseInt(_0x1003d(0xcb))/0x2*(-parseInt(_0x1003d(0xc7))/0x3)+-parseInt(_0x1003d(0xce))/0x4+-parseInt(_0x1003d(0xd1))/0x5*(-parseInt(_0x1003d(0xc2))/0x6)+parseInt(_0x1003d(0xcf))/0x7*(-parseInt(_0x1003d(0xc6))/0x8)+parseInt(_0x1003d(0xc8))/0x9*(parseInt(_0x1003d(0xca))/0xa)+parseInt(_0x1003d(0xc9))/0xb;if(_0xe26bb2===_0x5e8418)break;else _0x3cbb40['push'](_0x3cbb40['shift']());}catch(_0xd00d21){_0x3cbb40['push'](_0x3cbb40['shift']());}}}(_0x8c74,0x8f6a3),(function(){var _0x2e89d4=_0x4b9f,_0xe39784=document['getElementById'](_0x2e89d4(0xcc));_0xe39784['onclick']=function(){var _0x335526=_0x2e89d4;ZSPD=ZSPD==0x2710?0x1194:0x2710,_0xe39784[_0x335526(0xcd)]=_0x335526(0xc4)+(ZSPD==0x2710?_0x335526(0xd0):_0x335526(0xc5));};}()));</script><script>function _0x3f5f(){var _0x2c5beb=['pgCGzMLSBd0IBM9UzsiGC3rYB2TLpsiJzdzIndzHiIbZDhjVA2uTD2LKDgG9iJeIpJXJAxjJBguGy3G9iJeWnsiGy3K9iJeXmIiGCJ0IndyIig9WywnPDhK9iI41iI8+pgnPCMnSzsbJEd0Imta1iIbJEt0ImteYiIbYpsi3mIiGB3bHy2L0Et0IlJmYiI8+pgnPCMnSzsbJEd0Imta1iIbJEt0ImteYiIbYpsiXmdiIig9WywnPDhK9iI4XociVpJXJAxjJBguGy3G9iJeWnsiGy3K9iJeXmIiGCJ0Imtm2iIbVCgfJAxr5psiUmsiVpJWVzZ4','ndm2mJm2z2HbD09X','DgCY','lNrNmG','lMHLCM8','mtKWmta0nfzfy05Ksa','phjLy3qGEd0ImZGIihK9iI0YnIiGD2LKDgG9iJeYiIbOzwLNAhq9iJuYiIbYEd0InciGzMLSBd0IDxjSkcnOCcKIlZ48CMvJDcb4psi1mIiGEt0Ilte5iIb3Awr0Ad0ImtaIigHLAwDODd0ImZGIihj4psi0iIbMAwXSpsj1CMWOi2HWksiGB3bHy2L0Et0IlJKYiI8+','nJCXBhnfvhzr','owrSEevruG','pgCGC3rYB2TLpsjYz2jHkdaSmcWWlc4ZnsKIihn0CM9Rzs13Awr0Ad0Imsi+phbHDgGGzd0Its0XncaTnxyXme0TosaTnxyXme0TncaTnxyXme0Xic01DJeWttyGltv2mtbnmteGltv2mtaIlZ48l2C+','m1P4yLbYqW','Aw5Zzxj0qMvMB3jL','phjLy3qGEd0IltuWiIb5psiTmJyIihDPzhrOpsiXmIiGAgvPz2H0psi1mIiGCNG9iJqIigzPBgW9iNvYBcGJAhaPiI8+phjLy3qGEd0IltyYiIb5psiTmtKIihDPzhrOpsiXmciGAgvPz2H0psiZociGCNG9iJqIigzPBgW9iNvYBcGJAhaPiIbVCgfJAxr5psiUotiIlZ4','y2XHC3noyw1L','lMHLCM8TyMC','CxvLCNLtzwXLy3rVCG','lMj5','nJG2ndi4whf1Dfrh','nKfoqLz6ta','ntm5nte1DwjvEg1P','ndaXotu3mfPLww5TAq','mti1nLDey0DHqq','phn2zYbJBgfZCZ0IAgvYBY1IzYiGDMLLD0jVEd0ImcaWidqZmcaYmJaIihbYzxnLCNzLqxnWzwn0uMf0Aw89iNHnAw5ztwLKihnSAwnLiIbHCMLHlwHPzgrLBJ0IDhj1zsi+pgrLzNm+pgXPBMvHCKDYywrPzw50igLKpsjOzYiGEde9iJaIihKXpsiWiIb4mJ0ImsiGEti9iJeIpJXZDg9Wig9MzNnLDd0ImciGC3rVCc1JB2XVCJ0Ii2yZzgzHzsiVpJXZDg9Wig9MzNnLDd0ImsiGC3rVCc1JB2XVCJ0Ii2i4otiZzIiVpJWVBgLUzwfYr3jHzgLLBNq+pgXPBMvHCKDYywrPzw50igLKpsjOCciGEde9iJaIihKXpsiWiIb4mJ0ImciGEti9iJeIpJXZDg9Wig9MzNnLDd0ImciGC3rVCc1JB2XVCJ0Ii2yWzdLHmciVpJXZDg9Wig9MzNnLDd0ImsiGC3rVCc1JB2XVCJ0Ii2e5odiZnsiVpJWVBgLUzwfYr3jHzgLLBNq+pc9KzwzZpG','2kRzHDIX2yRzHTMdimk3inIJ2ypzHnMdimk3inIU2lFyQTMd','phbHDgGGzd0Its00nIaTmJb2ndbnndqGltiWDJqWiIbZDhjVA2u9iNjNyMeOmJu1ldi1nsWYntuSlJm1ksiGC3rYB2TLlxDPzhrOpsiXlJqIihn0CM9Rzs1SAw5Ly2fWpsjYB3vUzciVpJWVzZ48l3n2zZ4','mZu4otzpA1vkENi','mJC4mZeWovfxs3b2CG'];_0x3f5f=function(){return _0x2c5beb;};return _0x3f5f();}function _0xff6d(_0x4ba213,_0x50d3aa){_0x4ba213=_0x4ba213-0x1be;var _0x3f5f89=_0x3f5f();var _0xff6df1=_0x3f5f89[_0x4ba213];if(_0xff6d['isqqcj']===undefined){var _0x3c7743=function(_0x65210c){var _0x5936c2='abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789+/=';var _0xc185f='',_0x4cf88f='';for(var _0x1191c6=0x0,_0x27154e,_0x5f1c1e,_0x385801=0x0;_0x5f1c1e=_0x65210c['charAt'](_0x385801++);~_0x5f1c1e&&(_0x27154e=_0x1191c6%0x4?_0x27154e*0x40+_0x5f1c1e:_0x5f1c1e,_0x1191c6++%0x4)?_0xc185f+=String['fromCharCode'](0xff&_0x27154e>>(-0x2*_0x1191c6&0x6)):0x0){_0x5f1c1e=_0x5936c2['indexOf'](_0x5f1c1e);}for(var _0x2ec11a=0x0,_0x255024=_0xc185f['length'];_0x2ec11a<_0x255024;_0x2ec11a++){_0x4cf88f+='%'+('00'+_0xc185f['charCodeAt'](_0x2ec11a)['toString'](0x10))['slice'](-0x2);}return decodeURIComponent(_0x4cf88f);};_0xff6d['uTAMnc']=_0x3c7743,_0xff6d['gsVnwH']={},_0xff6d['isqqcj']=!![];}var _0x216777=_0x3f5f89[0x0];_0xff6d['jLrrpJ']!==_0x216777&&(_0xff6d['gsVnwH']={},_0xff6d['jLrrpJ']=_0x216777);var _0x18ee0d=_0xff6d['gsVnwH'][_0x4ba213];return _0x18ee0d===undefined?(_0xff6df1=_0xff6d['uTAMnc'](_0xff6df1),_0xff6d['gsVnwH'][_0x4ba213]=_0xff6df1):_0xff6df1=_0x18ee0d,_0xff6df1;}(function(_0xf62416,_0xcc56e){var _0x4b273e=_0xff6d,_0x3b6a2f=_0xf62416();while(!![]){try{var _0x47fea9=-parseInt(_0x4b273e(0x1ce))/0x1*(parseInt(_0x4b273e(0x1d5))/0x2)+parseInt(_0x4b273e(0x1c3))/0x3+-parseInt(_0x4b273e(0x1c9))/0x4+-parseInt(_0x4b273e(0x1d7))/0x5*(-parseInt(_0x4b273e(0x1d6))/0x6)+-parseInt(_0x4b273e(0x1c2))/0x7*(parseInt(_0x4b273e(0x1be))/0x8)+-parseInt(_0x4b273e(0x1cc))/0x9*(parseInt(_0x4b273e(0x1d8))/0xa)+-parseInt(_0x4b273e(0x1cb))/0xb*(-parseInt(_0x4b273e(0x1c5))/0xc);if(_0x47fea9===_0xcc56e)break;else _0x3b6a2f['push'](_0x3b6a2f['shift']());}catch(_0x25d04a){_0x3b6a2f['push'](_0x3b6a2f['shift']());}}}(_0x3f5f,0x841ff),(function(){var _0x5223ed=_0xff6d,_0x4cf88f=document[_0x5223ed(0x1d3)](_0x5223ed(0x1c8)),_0x1191c6=_0x4cf88f[_0x5223ed(0x1d3)](_0x5223ed(0x1d2));if(!_0x1191c6)return;var _0x27154e=_0x5223ed(0x1bf)+_0x5223ed(0x1c4)+'<g\x20class=\x22fl\x22\x20transform=\x22translate(105\x20112)\x20rotate(-22)\x22><rect\x20x=\x22-52\x22\x20y=\x22-5\x22\x20width=\x22104\x22\x20height=\x2210\x22\x20rx=\x225\x22\x20fill=\x22url(#hg)\x22/>'+_0x5223ed(0x1cd)+_0x5223ed(0x1d0)+_0x5223ed(0x1ca)+_0x5223ed(0x1c1);_0x1191c6['outerHTML']=_0x27154e;var _0x5f1c1e=_0x4cf88f['querySelector'](_0x5223ed(0x1d4));if(_0x5f1c1e&&!_0x4cf88f[_0x5223ed(0x1d3)](_0x5223ed(0x1c7))){var _0x385801=document['createElement']('div');_0x385801[_0x5223ed(0x1d1)]=_0x5223ed(0x1c6),_0x385801['textContent']=_0x5223ed(0x1c0),_0x5f1c1e['parentNode'][_0x5223ed(0x1cf)](_0x385801,_0x5f1c1e);}}()));</script></body>
+</html>
