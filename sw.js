@@ -1,11 +1,11 @@
 /* جيماوي service worker — offline app shell */
-var CACHE = 'gymawi-v1';
+var CACHE = 'gymawi-v2';
 var SHELL = [
   './',
   'index.html',
   'v29-1.js', 'v29-2.js', 'v29-3.js', 'v29-4.js', 'v29-5.js',
   'v30-log.js', 'v31-progress.js', 'v32-gym.js', 'v33-ramadan.js',
-  'v34-shop.js', 'v35-challenge.js', 'v36-share.js',
+  'v34-shop.js', 'v35-challenge.js', 'v36-share.js', 'v37-refer.js', 'v38-plateau.js', 'v39-exlib.js',
   'manifest.webmanifest',
   'icon-192.png', 'icon-512.png', 'icon-maskable-512.png', 'apple-touch-icon.png'
 ];
