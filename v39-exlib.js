@@ -5,8 +5,21 @@
   'use strict';
   if (!window.EX || !window.EXK || !window.EXM || !window.ZP) return;
 
+  // Leg press pose (side view, machine seat). [torso, upperArm, forearm, thigh, shin, support=3 (fixed hip),
+  // grip, heelLift, rearThigh, rearShin, bench, gripOff, hipX, equipOnShoulders]
+  // Hip fixed at (62,124); A = sled lowered (knees bent), B = legs extended pushing the sled up the rails.
+  window.ZP['legpress'] = {
+    v: 's',
+    A: [320, 135, 100, 5, 95, 3, 'h', 0, 11, 99, 0, 0, 62, 0],
+    B: [320, 135, 100, 50, 50, 3, 'h', 0, 55, 53, 0, 0, 62, 0]
+  };
+  if (window.ZECC) window.ZECC['legpress'] = 1; // slow eccentric like squat
+  if (window.ZN) window.ZN['ليج بريس'] = ['legpress', 'quads+glutes'];
+
   // [name, equipLabel, equipChar, ZP key, EXM muscle string, filter group, cue]
   var ADD = [
+    ['ليج بريس', 'جهاز', 'm', 'legpress', 'quads+glutes', 'أرجل',
+      'قاعد على الجهاز ورجليك على المنصة بعرض كتفك. نزّل الوزن بهدوء لحد ما ركبتك تقرب من صدرك، وارجع ادفع بكعبك من غير ما تفرد ركبتك للآخر.'],
     ['فلاي دمبل مسطح', 'دامبل', 'd', 'flye', 'chest', 'صدر',
       'نايم على البنش وصدرك مفتوح. افتح الدامبلز جنبك بدراع شبه مفرود وارجع ضمّهم فوق صدرك.'],
     ['بلوفر بالدمبل', 'دامبل', 'd', 'pullover', 'chest+back', 'صدر',
@@ -90,6 +103,74 @@
     for (var i = 0; i < cards.length; i++) {
       cards[i].style.display = (cur === 'الكل' || groups[i] === cur) ? '' : 'none';
     }
+  }
+
+  // --- Leg-press sled/plate overlay: the pose engine has no foot-plate equipment,
+  // so we draw the sled (rails + plate + weight plates) behind the figure on every
+  // surface that renders the legpress pose.
+  function legSled(p) {
+    function d(a) { a *= Math.PI / 180; return [Math.sin(a), -Math.cos(a)]; }
+    function ad(pt, v, l) { return [pt[0] + v[0] * l, pt[1] + v[1] * l]; }
+    function n(x) { return Math.round(x * 10) / 10; }
+    function plateC(pose) {
+      var hip = [(pose[12] == null ? 88 : pose[12]), 124];
+      var knee = ad(hip, d(pose[3]), 27), ank = ad(knee, d(pose[4]), 27);
+      return { pc: ad(ank, d(pose[4]), 7), ank: ank };
+    }
+    var cur = plateC(p), pc = cur.pc;
+    var pA = plateC(window.ZP['legpress'].A).pc, pB = plateC(window.ZP['legpress'].B).pc;
+    var td = [pB[0] - pA[0], pB[1] - pA[1]], tl = Math.sqrt(td[0] * td[0] + td[1] * td[1]) || 1;
+    td = [td[0] / tl, td[1] / tl];
+    var pp = [-td[1], td[0]]; // perpendicular (down-hill side)
+    if (pp[1] < 0) pp = [-pp[0], -pp[1]];
+    var ra = ad(pA, td, -20), rb = ad(pB, td, 20);
+    function o(pt, s) { return [pt[0] + pp[0] * s, pt[1] + pp[1] * s]; }
+    var a1 = o(ra, -3.2), b1 = o(rb, -3.2), a2 = o(ra, 3.2), b2 = o(rb, 3.2);
+    var w1 = ad(pc, pp, 10), w2 = ad(pc, pp, 16.5);
+    var ang = Math.atan2(td[1], td[0]) * 180 / Math.PI;
+    return '<g stroke-linecap="round">'
+      + '<line x1="' + n(a1[0]) + '" y1="' + n(a1[1]) + '" x2="' + n(b1[0]) + '" y2="' + n(b1[1]) + '" stroke="#7b8793" stroke-width="3"/>'
+      + '<line x1="' + n(a2[0]) + '" y1="' + n(a2[1]) + '" x2="' + n(b2[0]) + '" y2="' + n(b2[1]) + '" stroke="#7b8793" stroke-width="3"/>'
+      + '<circle cx="' + n(w2[0]) + '" cy="' + n(w2[1]) + '" r="7.5" fill="#42505c" stroke="var(--ink)" stroke-width="1.4"/>'
+      + '<circle cx="' + n(w1[0]) + '" cy="' + n(w1[1]) + '" r="6" fill="#42505c" stroke="var(--ink)" stroke-width="1.4"/>'
+      + '<rect x="-10" y="-6.5" width="20" height="13" rx="2.5" transform="translate(' + n(pc[0]) + ' ' + n(pc[1]) + ') rotate(' + n(ang + 90) + ')" fill="#42505c" stroke="var(--ink)" stroke-width="1.4"/>'
+      + '</g>';
+  }
+  function legLerp(t) {
+    var A = window.ZP['legpress'].A, B = window.ZP['legpress'].B, out = [];
+    for (var i = 0; i < A.length || i < B.length; i++) {
+      var a = A[i], b = B[i];
+      out[i] = (typeof a === 'number' && typeof b === 'number') ? a + (b - a) * t : (a != null ? a : b);
+    }
+    return out;
+  }
+  if (typeof window.zDraw === 'function') {
+    var _zDraw = window.zDraw;
+    window.zDraw = function (el, t) {
+      _zDraw.apply(this, arguments);
+      if (el && el.dataset && el.dataset.k === 'legpress') {
+        el.innerHTML = legSled(legLerp(t || 0)) + el.innerHTML;
+      }
+    };
+  }
+  if (typeof window.zEx === 'function') {
+    var _zEx = window.zEx;
+    window.zEx = function (el, t) {
+      _zEx.apply(this, arguments);
+      if (el && el.dataset && window.EXK && window.EXK[+el.dataset.i] === 'legpress') {
+        el.innerHTML = legSled(legLerp(t || 0)) + el.innerHTML;
+      }
+    };
+  }
+  if (typeof window.P === 'function') {
+    var _P = window.P;
+    window.P = function (arr, off, ch) {
+      var svg = _P.apply(this, arguments);
+      if (window.ZP && window.ZP['legpress'] && (arr === window.ZP['legpress'].A || arr === window.ZP['legpress'].B)) {
+        svg = '<g transform="translate(' + (off || 0) + ',0)">' + legSled(arr) + '</g>' + svg;
+      }
+      return svg;
+    };
   }
 
   var wrapped = false;
