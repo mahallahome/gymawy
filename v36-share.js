@@ -91,6 +91,19 @@ function scData(kind, extra) {
             ]
         };
     }
+    if (kind === 'week') {
+        var prc = (typeof wrPRcount === 'function') ? wrPRcount() : 0;
+        return {
+            title: scT('\u062a\u0642\u0631\u064a\u0631 \u0627\u0644\u0623\u0633\u0628\u0648\u0639', 'Weekly report'),
+            big: wlWeekVol(0).toLocaleString('en'),
+            bigLabel: scT('\u0643\u062c\u0645 \u0645\u0631\u0641\u0648\u0639\u0629', 'kg lifted'),
+            stats: [
+                [wlWeekSessions(), scT('\u062d\u0635\u0629 \u062a\u0645\u0631\u064a\u0646', 'sessions')],
+                [wlStreak(), scT('\u0623\u064a\u0627\u0645 \u0645\u062a\u062a\u0627\u0644\u064a\u0629', 'day streak')],
+                [prc, scT('\u0631\u0642\u0645 \u0642\u064a\u0627\u0633\u064a', 'PRs')]
+            ]
+        };
+    }
     if (kind === 'pr') {
         return {
             title: scT('رقم قياسي جديد', 'New personal record'),
