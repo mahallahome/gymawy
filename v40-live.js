@@ -159,7 +159,7 @@
       '<div class="lwcard">' +
       '<div class="lwrestl">' + L('ريح شوية', 'Rest up') + '</div>' +
       '<div class="lwbig" id="lwcd">' + fmt(left) + '</div>' +
-      '<div class="lwchips">' + [60, 90, 120].map(function (s) {
+      '<div class="lwchips">' + [10, 20, 30, 60, 90, 120].map(function (s) {
         return '<button class="' + (S.rest === s ? 'on' : '') + '" onclick="lwRestSet(' + s + ')">' + s + ' ' + L('ث', 's') + '</button>';
       }).join('') + '</div>' +
       '<button class="btn" onclick="lwSkipRest()">' + L('جاهز — التالي', "Ready — next") + '</button>' +
