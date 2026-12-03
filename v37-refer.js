@@ -9,7 +9,7 @@ var RFBUSY = false;
 
 function rfT(ar, en) { return (typeof LANG !== 'undefined' && LANG === 'en') ? en : ar; }
 
-function rfUrl(code) { return 'https://mahallahome.github.io/gymawy/?ref=' + code; }
+function rfUrl(code) { return 'https://gymawy.github.io/?ref=' + code; }
 
 /* capture ?ref= as early as possible */
 (function rfCapture() {
