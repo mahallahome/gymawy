@@ -123,6 +123,39 @@ function wlEsc(s) {
 
 function wlNewSet(kg, reps) { return [kg > 0 ? kg : '', reps > 0 ? reps : '']; }
 
+/* Custom exercise picker: native datalist arrows do nothing on Android Chrome,
+   so the field itself opens a tappable list with live search. */
+var WLHIDET = null;
+function wlRenderDrop(q) {
+    var d = $('wldrop');
+    if (!d) return;
+    q = (q || '').trim().toLowerCase();
+    var items = wlExList().filter(function(e) { return !q || e.n.toLowerCase().indexOf(q) > -1; });
+    var h = items.slice(0, 60).map(function(e) {
+        return '<div class="wlopt" data-n="' + wlEsc(e.n) + '" onmousedown="wlPick(this.getAttribute(\'data-n\'))">' +
+            wlEsc(e.n) + (e.m ? '<em>' + wlEsc(e.m) + '</em>' : '') + '</div>';
+    }).join('');
+    if (!h) h = '<div class="wlopt none">' + wlT('مفيش تمرين بالاسم ده — كمّل كتابة وسجّله زي ما هو', 'No exercise with that name — keep typing and log it as is') + '</div>';
+    d.innerHTML = h;
+    d.style.display = 'block';
+}
+function wlOpenList() {
+    clearTimeout(WLHIDET);
+    var inp = $('wlex');
+    wlRenderDrop(inp ? inp.value : '');
+}
+function wlFilterList(q) { wlRenderDrop(q); }
+function wlHideList() {
+    clearTimeout(WLHIDET);
+    WLHIDET = setTimeout(function() { var d = $('wldrop'); if (d) d.style.display = 'none'; }, 180);
+}
+function wlPick(name) {
+    clearTimeout(WLHIDET);
+    var d = $('wldrop');
+    if (d) d.style.display = 'none';
+    wlChoose(name);
+}
+
 function wlChoose(name) {
     WLMSG = '';
     WLFORM.n = name;
@@ -251,8 +284,8 @@ function wlDraw() {
     /* entry form */
     html += '<div class="card"><h2>' + wlT('سجّل تمرين', 'Log an exercise') + '</h2>';
     html += '<label>' + wlT('التمرين', 'Exercise') + '</label>' +
-        '<input id="wlex" list="wlexlist" placeholder="' + wlT('ابحث أو اكتب اسم التمرين…', 'Search or type an exercise name…') + '" value="' + wlEsc(WLFORM.n) + '" onchange="wlChoose(this.value.trim())">' +
-        '<datalist id="wlexlist">' + wlExList().map(function(e) { return '<option value="' + wlEsc(e.n) + '">'; }).join('') + '</datalist>';
+        '<div class="wlcombo"><input id="wlex" autocomplete="off" placeholder="' + wlT('دوس واختار التمرين أو اكتب اسمه…', 'Tap to pick an exercise or type its name…') + '" value="' + wlEsc(WLFORM.n) + '" onfocus="wlOpenList()" oninput="wlFilterList(this.value)" onblur="wlHideList()" onchange="wlChoose(this.value.trim())">' +
+        '<div id="wldrop" class="wldrop" style="display:none"></div></div>';
     if (WLFORM.n) {
         var lt = wlLastTime(WLFORM.n);
         if (lt) html += '<div class="note" style="margin-top:6px">' + wlT('آخر مرة (', 'Last time (') + lt.day + '): ' +
