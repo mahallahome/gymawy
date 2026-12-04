@@ -64,9 +64,9 @@
       ph: 'اكتب سؤالك هنا…',
       send: 'إرسال',
       clear: 'امسح الشات',
-      note: 'إجابات عامة عن التغذية، مش تشخيص ولا بديل لدكتور. متكتبش اسمك ولا بياناتك الشخصية في الشات. لو عندك أعراض شديدة أو مرض مزمن، روح لدكتور فورًا.',
+      note: 'إجابات عامة عن التغذية، مش تشخيص ولا بديل لدكتور. بياناتك الشخصية مش محتاجة في الشات. لو عندك أعراض شديدة أو مرض مزمن، روح لدكتور فورًا.',
       thinking: 'بيكتب…',
-      red: 'السؤال ده محتاج دكتور يشوفك، مش شات. لو عندك ألم في الصدر أو ضيق نفس أو إغماء أو سكر مش متظبط، اتصل بالإسعاف أو روح أقرب مستشفى حالًا. أنا مش بحدد جرعات ولا بشرح تحاليل، وبقف عند الحاجات دي.',
+      red: 'أنا دكتور تغذية، والكلام عن ألم الصدر أو الإغماء أو ضيق النفس خارج تخصصي. الحالة دي محتاجة دكتور يشوفك. لو الأعراض شديدة أو مستمرة، روح أقرب مستشفى أو اتصل بالإسعاف.',
       login: 'لازم تسجّل دخول الأول عشان الدكتور يشتغل.',
       limit: 'وصلت لحد رسايل النهاردة، والحد بيرجع تاني بكرة.',
       off: 'الدكتور مش متاح دلوقتي. جرّب تاني بعد شوية.',
@@ -81,9 +81,9 @@
       ph: 'Type your question…',
       send: 'Send',
       clear: 'Clear chat',
-      note: 'General nutrition information, not a diagnosis and not a substitute for a doctor. Do not type your name or personal details in the chat. If you have severe symptoms or a chronic condition, see a doctor.',
+      note: 'General nutrition information, not a diagnosis and not a substitute for a doctor. Your personal details are not needed in the chat. If you have severe symptoms or a chronic condition, see a doctor.',
       thinking: 'typing…',
-      red: 'This one needs a doctor to see you, not a chat. For chest pain, trouble breathing, fainting, or uncontrolled blood sugar, call an ambulance or go to the nearest hospital now. I do not give doses and I do not read labs, and I stop at these.',
+      red: 'I am a nutrition doctor, and chest pain, fainting or trouble breathing is outside what I cover. That needs a doctor to see you. If the symptoms are severe or ongoing, go to the nearest hospital or call an ambulance.',
       login: 'Please log in first so the doctor can work.',
       limit: 'You reached the message limit for today. It resets tomorrow.',
       off: 'The doctor is not available right now. Try again shortly.',
@@ -198,7 +198,7 @@
     var hit = redHit(q);
     if (hit) {
       h.push({ r: 'd', t: c.red }); saveH(h);
-      push('warn', c.red);
+      push('doc', c.red);
       return;
     }
 
