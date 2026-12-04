@@ -203,6 +203,10 @@ Deno.serve(async (req) => {
 
   let res = await call(true);
   if (res.status === 400) res = await call(false); // model without thinkingConfig
+  // free-tier daily or per-minute quota exhausted -> same answer as our own cap
+  if (res.status === 429) {
+    return json(req, 402, { error: 'limit', remaining: 0 }, { 'X-Doc-Remaining': '0' });
+  }
   if (!res.ok || !res.body) {
     const detail = await res.text().catch(() => '');
     return json(req, 502, { error: 'provider', status: res.status, detail: detail.slice(0, 300) },
