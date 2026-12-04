@@ -1,5 +1,5 @@
 /* جيماوي service worker — offline app shell */
-var CACHE = 'gymawi-v27';
+var CACHE = 'gymawi-v28';
 var SHELL = [
   './',
   'index.html', 'gym.html',
@@ -35,7 +35,7 @@ self.addEventListener('fetch', function(e) {
   if (e.request.method !== 'GET' || url.origin !== self.location.origin) return;
   /* Google Fonts CSS: stale-while-revalidate so offline keeps fonts cached */
   e.respondWith(
-    caches.match(e.request, { ignoreSearch: url.pathname.endsWith('index.html') || url.pathname === '/' }).then(function(hit) {
+    caches.match(e.request, { ignoreSearch: e.request.mode === 'navigate' || url.pathname.endsWith('index.html') || url.pathname === '/' }).then(function(hit) {
       var net = fetch(e.request).then(function(res) {
         if (res && res.ok) {
           var copy = res.clone();
