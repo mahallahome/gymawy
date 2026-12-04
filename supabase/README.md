@@ -2,7 +2,7 @@
 
 الملفات:
 - `supabase/functions/doctor/index.ts` — الفانكشن اللي بتتكلم مع Gemini. المفتاح هنا بس.
-- `supabase/migrations/20261204_doctor_usage.sql` — عدّاد الرسايل (برو 10/يوم، تجربة 5، وسقف يومي للتطبيق كله 2000).
+- `supabase/migrations/20261204_doctor_usage.sql` — عدّاد الرسايل (برو 10/يوم، تجربة 2، وسقف يومي للتطبيق كله 2000).
 - `v54-doctor.js` + ستايل `#ndbox` في `index.html` — واجهة الشات في تاب «دكتور غذائي».
 
 ## خطوات النشر (مرة واحدة)
