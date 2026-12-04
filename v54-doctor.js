@@ -85,10 +85,11 @@
       red: 'السؤال ده محتاج دكتور مختص يشوف حالتك، وأنا مساعد تغذية بس. لو في أعراض شديدة أو مستمرة روح أقرب مستشفى أو اتصل بالإسعاف.',
       login: 'لازم تسجّل دخول الأول عشان الدكتور يشتغل.',
       limit: 'وصلت لحد رسايل النهاردة، والحد بيرجع تاني بكرة.',
+      locked: 'الدكتور متاح في فترة التجربة المجانية ومع اشتراك برو. فعّل برو من تاب المزيد.',
       off: 'الدكتور مش متاح دلوقتي. جرّب تاني بعد شوية.',
       err: 'حصلت مشكلة في الاتصال. جرّب تاني.',
-      left: 'فاضلك {n} رسالة النهاردة',
-      cap: 'الحد 10 رسايل في اليوم',
+      left: 'فاضلك {n} النهاردة',
+      cap: '',
       tooLong: 'السؤال طويل أوي، اختصره شوية.',
       chips: ['أكل إيه بعد التمرين؟', 'عايز أزوّد وزني', 'بدائل للفراخ', 'البروتين بتاعي قليل', 'أنا جعان بالليل']
     };
@@ -102,10 +103,11 @@
       red: 'This one needs a specialist doctor to look at your case, and I am only a nutrition assistant. If the symptoms are severe or ongoing, go to the nearest hospital or call an ambulance.',
       login: 'Please log in first so the doctor can work.',
       limit: 'You reached the message limit for today. It resets tomorrow.',
+      locked: 'The doctor is available during the free trial and with PRO. Activate PRO from the More tab.',
       off: 'The doctor is not available right now. Try again shortly.',
       err: 'Connection problem. Try again.',
       left: '{n} messages left today',
-      cap: 'Up to 10 messages a day',
+      cap: '',
       tooLong: 'That question is too long. Shorten it a bit.',
       chips: ['What to eat after training?', 'I want to gain weight', 'Chicken alternatives', 'My protein is low', 'I am hungry at night']
     };
@@ -161,7 +163,11 @@
     left = n;
     var el = document.getElementById('dcLeft');
     if (!el) return;
-    el.textContent = (n == null || isNaN(n)) ? say().cap : say().left.replace('{n}', n);
+    var L = say();
+    if (n == null || isNaN(n)) { el.textContent = L.cap; return; }
+    var isAr = L.left.indexOf('{n}') > -1 && L.left.indexOf('فاضلك') === 0;
+    var w = !isAr ? n + ' messages' : (n === 0 ? 'مفيش' : (n === 1 ? 'رسالة' : (n === 2 ? 'رسالتين' : n + ' رسايل')));
+    el.textContent = isAr ? (n === 0 ? 'مفيش رسايل فاضلة النهاردة' : 'فاضلك ' + w + ' النهاردة') : L.left.replace('{n}', n);
   }
   function typing(on) {
     var t = document.getElementById('dcTyping');
@@ -242,7 +248,12 @@
         var rem = res.headers.get('x-doc-remaining');
         if (rem != null && rem !== '') setLeft(parseInt(rem, 10));
         if (res.status === 401) { typing(false); push('doc', c.login); return; }
-        if (res.status === 402 || res.status === 429) { typing(false); push('doc', c.limit); return; }
+        if (res.status === 402 || res.status === 429) {
+          return res.json().catch(function () { return {}; }).then(function (j) {
+            typing(false);
+            push('doc', j && j.error === 'pro' ? c.locked : (j && j.error === 'busy' ? c.off : c.limit));
+          });
+        }
         if (!res.ok) { typing(false); push('doc', c.off); return; }
 
         var node = push('doc', '');
@@ -276,7 +287,32 @@
   }
 
   /* ---------- mount ---------- */
-  function mount() {
+  /* chat belongs to the signed-in account: clear it on logout or when another account signs in */
+  var OKEY = 'gymawi_ndchat_uid';
+  function who() {
+    return tok().then(function (t) {
+      if (!t) return null;
+      try {
+        var b = t.split('.')[1].replace(/-/g, '+').replace(/_/g, '/');
+        return JSON.parse(decodeURIComponent(escape(atob(b + '==='.slice((b.length + 3) % 4))))).sub || null;
+      } catch (e) { return null; }
+    }).catch(function () { return null; });
+  }
+  function sync() {
+    return who().then(function (uid) {
+      var prev = '';
+      try { prev = localStorage.getItem(OKEY) || ''; } catch (e) {}
+      if (!uid) {
+        if (prev || loadH().length) { saveH([]); left = null; }
+        try { localStorage.removeItem(OKEY); } catch (e) {}
+      } else if (prev !== uid) {
+        saveH([]); left = null;
+        try { localStorage.setItem(OKEY, uid); } catch (e) {}
+      }
+    });
+  }
+  function mount() { sync().then(mountNow, mountNow); }
+  function mountNow() {
     var box = document.getElementById('ndbox');
     if (!box) return;
     if (!built || !box.querySelector('.dc-wrap')) {

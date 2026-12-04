@@ -30,6 +30,7 @@ function cors(req: Request) {
     'Access-Control-Allow-Headers': 'authorization, apikey, content-type, x-client-info',
     'Access-Control-Allow-Methods': 'POST, OPTIONS',
     'Access-Control-Max-Age': '86400',
+    'Access-Control-Expose-Headers': 'X-Doc-Remaining, X-Doc-Safe',
     'Vary': 'Origin',
   };
 }
@@ -147,6 +148,7 @@ Deno.serve(async (req) => {
 
   // PRO state: reuse the app's own RPC with the user's token (RLS-safe)
   let isPro = false;
+  let isPaid = false;
   try {
     const asUser = createClient(SUPABASE_URL, ANON, {
       auth: { persistSession: false },
@@ -155,15 +157,16 @@ Deno.serve(async (req) => {
     const { data } = await asUser.rpc('get_my_pro_info');
     const now = Date.now();
     const paid = data?.paid_until ? Date.parse(data.paid_until) : 0;
-    const trial = data?.trial ? Date.parse(data.trial) : 0;
-    isPro = (paid && paid > now) || (trial && trial > now);
+    const trial = data?.trial_until ? Date.parse(data.trial_until) : 0;
+    isPaid = !!(paid && paid > now);
+    isPro = isPaid || !!(trial && trial > now);
   } catch { /* treat as not pro */ }
   if (!isPro) return json(req, 402, { error: 'pro' }, { 'X-Doc-Remaining': '0' });
 
   // quota (atomic, service-role only)
   const { data: quota, error: qErr } = await admin.rpc('doctor_consume', {
     p_uid: uid,
-    p_limit: PRO_DAILY,
+    p_limit: isPaid ? PRO_DAILY : TRIAL_DAILY,
     p_global: GLOBAL_DAILY,
   });
   if (qErr) return json(req, 500, { error: 'quota' });
@@ -237,6 +240,8 @@ Deno.serve(async (req) => {
   (async () => {
     const reader = res.body!.getReader();
     let buf = '';
+    let wrote = 0;
+    let fin = '';
     try {
       while (true) {
         const { done, value } = await reader.read();
@@ -252,11 +257,19 @@ Deno.serve(async (req) => {
           try {
             const j = JSON.parse(data);
             const parts = j?.candidates?.[0]?.content?.parts || [];
-            for (const p of parts) if (p?.text) await writer.write(enc.encode(p.text));
+            for (const p of parts) if (p?.text) { wrote += p.text.length; await writer.write(enc.encode(p.text)); }
+            const fr = j?.candidates?.[0]?.finishReason;
+            if (fr) fin = String(fr);
           } catch { /* keep streaming */ }
         }
       }
     } catch { /* client went away */ }
+    // reply cut off by the provider (safety stop or almost empty): close it politely
+    try {
+      if ((fin && fin !== 'STOP' && fin !== 'MAX_TOKENS') || wrote < 25) {
+        await writer.write(enc.encode((wrote ? ' ' : '') + 'خلينا نرجع لأكلك وسعراتك. تحب نبدأ بإيه؟'));
+      }
+    } catch { /* closed */ }
     try { await writer.close(); } catch { /* already closed */ }
   })();
 
