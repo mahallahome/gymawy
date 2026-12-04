@@ -5,7 +5,7 @@
   if(typeof F==='undefined'||typeof S==='undefined'||typeof add!=='function')return;
   function nm(x){return x.replace(/\s*\(.*?\)/g,'').replace(/\s+/g,' ').trim();}
   var seen={}; Object.keys(F).forEach(function(k){seen[nm(F[k].n)]=1;});
-  var CAP=500;
+  var CAP=2000;
   function block(pools,rows,thin){
     rows.forEach(function(r,i){
       if(thin&&i%thin===thin-1)return;
