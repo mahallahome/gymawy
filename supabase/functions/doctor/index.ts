@@ -192,7 +192,7 @@ Deno.serve(async (req) => {
 
   if (!GKEY) return json(req, 503, { error: 'nokey' }, { 'X-Doc-Remaining': String(remaining) });
 
-  const sys = SYS + '\n\nبيانات المستخدم من التطبيق (JSON): ' + context(payload?.ctx);
+  const sys = SYS + "\n\nاكتب بالحروف العربية فقط: استخدم ي وك العربيتين، ولا تستخدم الحرف الفارسي ی أو ک أبدا (مثلا: السوداني مش السودانی)." + "\n\nبيانات المستخدم من التطبيق (JSON): " + context(payload?.ctx);
   const contents: Msg[] = [...history(payload?.hist), { role: 'user', parts: [{ text: q }] }];
 
   const call = async (withThinking: boolean, model: string = MODEL): Promise<Response> => {
