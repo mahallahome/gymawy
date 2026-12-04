@@ -1,5 +1,5 @@
 /* جيماوي service worker — offline app shell */
-var CACHE = 'gymawi-v32';
+var CACHE = 'gymawi-v33';
 var SHELL = [
   './',
   'index.html', 'gym.html',

@@ -87,6 +87,7 @@
       limit: 'وصلت لحد رسايل النهاردة، والحد بيرجع تاني بكرة.',
       locked: 'الدكتور متاح في فترة التجربة المجانية ومع اشتراك برو. فعّل برو من تاب المزيد.',
       off: 'الدكتور مش متاح دلوقتي. جرّب تاني بعد شوية.',
+      busy: 'الخدمة مشغولة، جرب تاني بعد دقيقة.',
       err: 'حصلت مشكلة في الاتصال. جرّب تاني.',
       left: 'فاضلك {n} النهاردة',
       cap: '',
@@ -105,6 +106,7 @@
       limit: 'You reached the message limit for today. It resets tomorrow.',
       locked: 'The doctor is available during the free trial and with PRO. Activate PRO from the More tab.',
       off: 'The doctor is not available right now. Try again shortly.',
+      busy: 'The service is busy, try again in a minute.',
       err: 'Connection problem. Try again.',
       left: '{n} messages left today',
       cap: '',
@@ -251,7 +253,7 @@
         if (res.status === 402 || res.status === 429) {
           return res.json().catch(function () { return {}; }).then(function (j) {
             typing(false);
-            push('doc', j && j.error === 'pro' ? c.locked : (j && j.error === 'busy' ? c.off : c.limit));
+            push('doc', j && j.error === 'pro' ? c.locked : (j && j.error === 'busy' ? c.busy : c.limit));
           });
         }
         if (!res.ok) { typing(false); push('doc', c.off); return; }

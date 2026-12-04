@@ -222,14 +222,11 @@ Deno.serve(async (req) => {
     const alt = await call(true, FALLBACK_MODEL);
     res = alt.status === 400 ? await call(false, FALLBACK_MODEL) : alt;
   }
-  // free-tier daily or per-minute quota exhausted -> same answer as our own cap
-  if (res.status === 429) {
-    return json(req, 402, { error: 'limit', remaining: 0 }, { 'X-Doc-Remaining': '0' });
-  }
-  if (!res.ok || !res.body) {
-    const detail = await res.text().catch(() => '');
-    return json(req, 502, { error: 'provider', status: res.status, detail: detail.slice(0, 300) },
-      { 'X-Doc-Remaining': String(remaining) });
+  // Gemini free tier rate-limited (429) or down: the customer got no answer,
+  // so give the message back and tell the app the doctor is busy (not "limit").
+  if (res.status === 429 || !res.ok || !res.body) {
+    try { await admin.rpc('doctor_refund', { p_uid: uid }); } catch { /* best effort */ }
+    return json(req, 429, { error: 'busy' }, { 'X-Doc-Remaining': String(remaining + 1) });
   }
 
   // re-emit Gemini's SSE as plain text so the app can stream it straight in
