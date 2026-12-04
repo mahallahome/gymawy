@@ -63,7 +63,7 @@
           if (!it.g) return;
           if (i === 0 && (slot === 'l' || slot === 'd') && it.g < MIN_OK) it.g = FLOOR;
           if (i === 0 && it.name) {
-            if (usedMain[it.name] && (slot === 'l' || slot === 'd' || slot === 'b')) {
+            if (usedMain[it.name]) {
               var alt = pickMain(slot, usedMain);
               if (alt) { it.name = alt.name; if (it.g < MIN_OK) it.g = FLOOR; }
             }
