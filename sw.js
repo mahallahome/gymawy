@@ -1,5 +1,5 @@
 /* جيماوي service worker — offline app shell */
-var CACHE = 'gymawi-v11';
+var CACHE = 'gymawi-v12';
 var SHELL = [
   './',
   'index.html',
@@ -9,6 +9,7 @@ var SHELL = [
   'v39-exlib.js', 'v40-live.js',
   'v41-reminders.js', 'v42-weekly.js', 'v43-planbuilder.js', 'v44-badges.js',
   'v45-smart.js', 'v46-checkin.js',
+  'hero-gym.jpg',
   'manifest.webmanifest',
   'icon-192.png', 'icon-512.png', 'icon-maskable-512.png', 'apple-touch-icon.png'
 ];
