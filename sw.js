@@ -1,11 +1,11 @@
 /* جيماوي service worker — offline app shell */
-var CACHE = 'gymawi-v30';
+var CACHE = 'gymawi-v31';
 var SHELL = [
   './',
   'index.html', 'gym.html',
   'v29-1.js', 'v29-2.js', 'v29-3.js', 'v29-4.js', 'v29-5.js',
   'v30-log.js', 'v31-progress.js', 'v32-gym.js', 'v33-ramadan.js',
-  'v34-shop.js', 'v35-challenge.js', 'v36-share.js', 'v37-refer.js', 'v38-plateau.js',
+  'v34-shop.js', 'v35-challenge.js', 'v36-share.js', 'v38-plateau.js',
   'v39-exlib.js', 'v40-live.js',
   'v41-reminders.js', 'v42-weekly.js', 'v43-planbuilder.js', 'v44-badges.js',
   'v45-smart.js', 'v46-checkin.js', 'v47-meals.js', 'v48-meals-me.js', 'v49-meals-more.js',
