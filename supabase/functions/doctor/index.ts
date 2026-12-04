@@ -65,9 +65,19 @@ const RED = [
 
 const RED_REPLY = 'أنا دكتور تغذية، والكلام عن ألم الصدر أو الإغماء أو ضيق النفس خارج تخصصي. الحالة دي محتاجة دكتور يشوفك. لو الأعراض شديدة أو مستمرة، روح أقرب مستشفى أو اتصل بالإسعاف.';
 
+const AR = '\u0600-\u06FF';
+const SAFE = /حمل\s*(ال)?[أا]ثقال|حمل\s*ثقيل|أحمال|احمال/g;
+const RED_RX = RED.map((k) => {
+  const e = k.toLowerCase().replace(/[.*+?^${}()|[\]\\]/g, '\\$&').replace(/\s+/g, '\\s+');
+  return /[\u0600-\u06FF]/.test(k)
+    ? new RegExp(`(^|[^${AR}])(?:ال|لل|و|ب|ل|ف)?${e}(?:ي|ه|ك|ها)?(?![${AR}])`)
+    : new RegExp(`\\b${e}\\b`);
+});
+
+// whole-word match so "كبدة", "تحمل", "حمل الأثقال" or "قلبت" are not red flags
 function redHit(q: string) {
-  const s = q.toLowerCase();
-  return RED.some((k) => s.includes(k.toLowerCase()));
+  const s = q.toLowerCase().replace(SAFE, ' ');
+  return RED_RX.some((r) => r.test(s));
 }
 
 function clean(v: unknown, max = 200): string {

@@ -29,9 +29,25 @@
     'عملية جراحية', 'جراحة', 'فقدان وزن غير مبرر', 'نحافة شديدة', 'أنوريكسيا', 'بوليميا',
     'ستيرويد', 'منشطات', 'هرمون نمو', 'حبوب تخسيس'
   ];
+
+  // whole-word match so "كبدة" (liver dish), "تحمل", "حمل الأثقال" or "قلبت" are not red flags
+  var AR = '\\u0600-\\u06FF';
+  var SAFE = /حمل\s*(ال)?[أا]ثقال|حمل\s*ثقيل|أحمال|احمال/g;
+  var RED_RX = null;
+  function redRx() {
+    if (RED_RX) return RED_RX;
+    RED_RX = RED.map(function (k) {
+      var e = k.toLowerCase().replace(/[.*+?^${}()|[\]\\]/g, '\\$&').replace(/\s+/g, '\\s+');
+      return /[\u0600-\u06FF]/.test(k)
+        ? new RegExp('(^|[^' + AR + '])(?:ال|لل|و|ب|ل|ف)?' + e + '(?:ي|ه|ك|ها)?(?![' + AR + '])')
+        : new RegExp('\\b' + e + '\\b');
+    });
+    return RED_RX;
+  }
   function redHit(q) {
-    var s = String(q || '').toLowerCase();
-    for (var i = 0; i < RED.length; i++) if (s.indexOf(RED[i]) > -1) return RED[i];
+    var s = String(q || '').toLowerCase().replace(SAFE, ' ');
+    var r = redRx();
+    for (var i = 0; i < r.length; i++) if (r[i].test(s)) return RED[i];
     return null;
   }
 
