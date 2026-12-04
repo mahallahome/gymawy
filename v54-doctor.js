@@ -1,0 +1,310 @@
+/* v54-doctor.js — دكتور غذائي (chat, PRO only)
+   الشاشة كانت فاضية: الهيدر موجود و #ndbox فاضي. الملف ده بيبني شات جوه #ndbox،
+   بيبعت السؤال + ملخص بياناتك لـ Supabase Edge Function اسمها doctor، وهي اللي
+   بتتكلم مع Gemini. المفتاح سيرفر-سايد بس، مش في التطبيق.
+   - مفيش اسم ولا ايميل ولا تليفون بيتبعت: أرقام الخطة والسؤال بس.
+   - تاريخ الشات بيتخزن على الجهاز (gymawi_ndchat)، مفيش رسالة بتتحفظ عندنا.
+   - علامات الخطر (ألم صدر، ضيق نفس، حمل، كلى...) بترجع رد ثابت بيحوّل لدكتور
+     قبل ما السؤال يوصل للموديل، والسيرفر بيعمل نفس الفحص تاني. */
+(function () {
+  'use strict';
+
+  var HKEY = 'gymawi_ndchat';
+  var MAXQ = 300;
+  var built = false, busy = false, left = null;
+
+  /* ---------- storage ---------- */
+  function loadH() {
+    try { var a = JSON.parse(localStorage.getItem(HKEY) || '[]'); return Array.isArray(a) ? a.slice(-24) : []; }
+    catch (e) { return []; }
+  }
+  function saveH(h) { try { localStorage.setItem(HKEY, JSON.stringify(h.slice(-24))); } catch (e) {} }
+
+  /* ---------- red flags: never answered by the model ---------- */
+  var RED = [
+    'ألم في الصدر', 'الم في الصدر', 'وجع في الصدر', 'ضيق نفس', 'ضيق في النفس', 'مش قادر أتنفس',
+    'إغماء', 'اغماء', 'فقدت الوعي', 'تشنجات', 'دم في البراز', 'دم في البول', 'قيء مستمر',
+    'ترجيع مستمر', 'جفاف شديد', 'سكر عالي', 'سكر منخفض', 'غيبوبة', 'أنسولين', 'انسولين',
+    'حامل', 'حمل', 'كلى', 'كبد', 'فشل كلوي', 'قلب', 'جلطة', 'سرطان', 'كيميائي', 'غسيل كلوي',
+    'عملية جراحية', 'جراحة', 'فقدان وزن غير مبرر', 'نحافة شديدة', 'أنوريكسيا', 'بوليميا',
+    'ستيرويد', 'منشطات', 'هرمون نمو', 'حبوب تخسيس'
+  ];
+  function redHit(q) {
+    var s = String(q || '').toLowerCase();
+    for (var i = 0; i < RED.length; i++) if (s.indexOf(RED[i]) > -1) return RED[i];
+    return null;
+  }
+
+  /* ---------- what we send as context (no identity) ---------- */
+  function ctx() {
+    var o = {};
+    try {
+      var g = JSON.parse(localStorage.getItem('gymawi') || 'null');
+      if (g && g.p) {
+        o.sex = g.p.sex === 'f' ? 'f' : 'm';
+        o.age = +g.p.age || null; o.h = +g.p.h || null; o.w = +g.p.w || null;
+        o.act = +g.p.act || null; o.goal = g.p.goal || null;
+      }
+      if (g && g.T) o.t = { cal: g.T.cal, pro: g.T.pro, carb: g.T.carb, fat: g.T.fat };
+      if (g && g.plan && g.plan.length) o.meals = g.plan.map(function (m) { return m.N; }).slice(0, 6);
+    } catch (e) {}
+    try {
+      if (typeof WL !== 'undefined' && WL && WL.length) {
+        o.wlog = WL.slice(-3).map(function (x) { return (x && typeof x === 'object') ? (x.w || x[1] || null) : x; });
+      }
+    } catch (e) {}
+    try { if (typeof CKH !== 'undefined' && CKH && CKH.length) o.days = CKH.length; } catch (e) {}
+    return o;
+  }
+
+  /* ---------- copy ---------- */
+  function say() {
+    var ar = {
+      intro: 'أهلاً 👋 أنا دكتورك الغذائي في جيماوي. اسألني عن أكلك أو وجباتك أو أي حاجة محتار فيها في التغذية، وأنا شايف بياناتك وهدفك.',
+      ph: 'اكتب سؤالك هنا…',
+      send: 'إرسال',
+      clear: 'امسح الشات',
+      note: 'إجابات عامة عن التغذية، مش تشخيص ولا بديل لدكتور. متكتبش اسمك ولا بياناتك الشخصية في الشات. لو عندك أعراض شديدة أو مرض مزمن، روح لدكتور فورًا.',
+      thinking: 'بيكتب…',
+      red: 'السؤال ده محتاج دكتور يشوفك، مش شات. لو عندك ألم في الصدر أو ضيق نفس أو إغماء أو سكر مش متظبط، اتصل بالإسعاف أو روح أقرب مستشفى حالًا. أنا مش بحدد جرعات ولا بشرح تحاليل، وبقف عند الحاجات دي.',
+      login: 'لازم تسجّل دخول الأول عشان الدكتور يشتغل.',
+      limit: 'وصلت لحد رسايل النهاردة، والحد بيرجع تاني بكرة.',
+      off: 'الدكتور مش متاح دلوقتي. جرّب تاني بعد شوية.',
+      err: 'حصلت مشكلة في الاتصال. جرّب تاني.',
+      left: 'فاضلك {n} رسالة النهاردة',
+      cap: 'الحد 10 رسايل في اليوم',
+      tooLong: 'السؤال طويل أوي، اختصره شوية.',
+      chips: ['أكل إيه بعد التمرين؟', 'عايز أزوّد وزني', 'بدائل للفراخ', 'البروتين بتاعي قليل', 'أنا جعان بالليل']
+    };
+    var en = {
+      intro: 'Hi. I am your nutrition doctor in Gymawy. Ask me about your food, your meals, or anything you are unsure about. I can see your data and your goal.',
+      ph: 'Type your question…',
+      send: 'Send',
+      clear: 'Clear chat',
+      note: 'General nutrition information, not a diagnosis and not a substitute for a doctor. Do not type your name or personal details in the chat. If you have severe symptoms or a chronic condition, see a doctor.',
+      thinking: 'typing…',
+      red: 'This one needs a doctor to see you, not a chat. For chest pain, trouble breathing, fainting, or uncontrolled blood sugar, call an ambulance or go to the nearest hospital now. I do not give doses and I do not read labs, and I stop at these.',
+      login: 'Please log in first so the doctor can work.',
+      limit: 'You reached the message limit for today. It resets tomorrow.',
+      off: 'The doctor is not available right now. Try again shortly.',
+      err: 'Connection problem. Try again.',
+      left: '{n} messages left today',
+      cap: 'Up to 10 messages a day',
+      tooLong: 'That question is too long. Shorten it a bit.',
+      chips: ['What to eat after training?', 'I want to gain weight', 'Chicken alternatives', 'My protein is low', 'I am hungry at night']
+    };
+    return (typeof LANG !== 'undefined' && LANG === 'en') ? en : ar;
+  }
+
+  /* ---------- markup ---------- */
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  }
+  function md(s) {
+    return esc(s).replace(/\*\*([^*]+)\*\*/g, '<b>$1</b>').replace(/\n{2,}/g, '<br><br>').replace(/\n/g, '<br>');
+  }
+
+  function shell() {
+    var c = say();
+    var chips = c.chips.map(function (q) {
+      return '<button type="button" class="dc-chip" data-q="' + esc(q) + '">' + esc(q) + '</button>';
+    }).join('');
+    return '' +
+      '<div class="dc-wrap">' +
+        '<div class="dc-chips">' + chips + '</div>' +
+        '<div class="dc-log" id="dcLog"></div>' +
+        '<div class="dc-typing" id="dcTyping" hidden><i></i><i></i><i></i><span>' + esc(c.thinking) + '</span></div>' +
+        '<div class="dc-comp">' +
+          '<textarea id="dcQ" rows="1" maxlength="' + MAXQ + '" placeholder="' + esc(c.ph) + '" aria-label="' + esc(c.ph) + '"></textarea>' +
+          '<button type="button" class="dc-send" id="dcSend" aria-label="' + esc(c.send) + '">' +
+            '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12l16-8-6 16-3-6-7-2z"/></svg>' +
+          '</button>' +
+        '</div>' +
+        '<div class="dc-meta"><span id="dcLeft"></span><button type="button" id="dcClear">' + esc(c.clear) + '</button></div>' +
+        '<p class="dc-note">' + esc(c.note) + '</p>' +
+      '</div>';
+  }
+
+  function log() { return document.getElementById('dcLog'); }
+  function push(kind, text) {
+    var l = log(); if (!l) return null;
+    var d = document.createElement('div');
+    d.className = 'dc-b dc-' + kind;
+    d.innerHTML = '<div class="dc-t">' + md(text) + '</div>';
+    l.appendChild(d);
+    l.scrollTop = l.scrollHeight;
+    updateClear();
+    return d;
+  }
+  function updateClear() {
+    var cl = document.getElementById('dcClear');
+    if (cl) cl.style.visibility = loadH().length ? 'visible' : 'hidden';
+  }
+  function setLeft(n) {
+    left = n;
+    var el = document.getElementById('dcLeft');
+    if (!el) return;
+    el.textContent = (n == null || isNaN(n)) ? say().cap : say().left.replace('{n}', n);
+  }
+  function typing(on) {
+    var t = document.getElementById('dcTyping');
+    if (t) t.hidden = !on;
+    busy = !!on;
+    var b = document.getElementById('dcSend');
+    if (b) b.disabled = !!on;
+  }
+
+  function render() {
+    var l = log(); if (!l) return;
+    var h = loadH();
+    l.innerHTML = '';
+    if (!h.length) push('doc', say().intro);
+    else h.forEach(function (m) { push(m.r === 'u' ? 'me' : 'doc', m.t); });
+    l.scrollTop = l.scrollHeight;
+    setLeft(left);
+    var q = document.getElementById('dcQ');
+    if (q) q.placeholder = say().ph;
+    updateClear();
+  }
+
+  /* ---------- sending ---------- */
+  function tok() {
+    try { if (typeof pwTok === 'function') return pwTok(); } catch (e) {}
+    try {
+      var s = JSON.parse(localStorage.getItem('gymawi_sb') || 'null');
+      if (s && s.t) return Promise.resolve(s.t);
+    } catch (e) {}
+    return Promise.resolve(null);
+  }
+
+  function apiUrl() {
+    try { if (typeof GCFG !== 'undefined' && GCFG && GCFG.url) return GCFG.url + '/functions/v1/doctor'; } catch (e) {}
+    return '';
+  }
+
+  function ask(text) {
+    var q = String(text || '').trim();
+    if (!q || busy) return;
+    var c = say();
+    if (q.length > MAXQ) { push('doc', c.tooLong); return; }
+
+    var h = loadH();
+    h.push({ r: 'u', t: q }); saveH(h);
+    push('me', q);
+    var input = document.getElementById('dcQ');
+    if (input) { input.value = ''; input.style.height = 'auto'; }
+
+    var hit = redHit(q);
+    if (hit) {
+      h.push({ r: 'd', t: c.red }); saveH(h);
+      push('warn', c.red);
+      return;
+    }
+
+    var url = apiUrl();
+    if (!url) { push('doc', c.off); return; }
+
+    typing(true);
+    var body = {
+      q: q,
+      ctx: ctx(),
+      hist: h.slice(-7, -1).map(function (m) { return { role: m.r === 'u' ? 'user' : 'model', text: m.t }; })
+    };
+
+    tok().then(function (t) {
+      if (!t) { typing(false); push('doc', c.login); return; }
+      return fetch(url, {
+        method: 'POST',
+        headers: {
+          'apikey': (typeof GCFG !== 'undefined' && GCFG.anon) ? GCFG.anon : '',
+          'Authorization': 'Bearer ' + t,
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify(body)
+      }).then(function (res) {
+        var rem = res.headers.get('x-doc-remaining');
+        if (rem != null && rem !== '') setLeft(parseInt(rem, 10));
+        if (res.status === 401) { typing(false); push('doc', c.login); return; }
+        if (res.status === 402 || res.status === 429) { typing(false); push('doc', c.limit); return; }
+        if (!res.ok) { typing(false); push('doc', c.off); return; }
+
+        var node = push('doc', '');
+        var t0 = node ? node.querySelector('.dc-t') : null;
+        var acc = '';
+        if (!res.body || !res.body.getReader) {
+          return res.text().then(function (txt) {
+            typing(false);
+            acc = txt || c.err;
+            if (t0) t0.innerHTML = md(acc);
+            var hh = loadH(); hh.push({ r: 'd', t: acc }); saveH(hh);
+          });
+        }
+        var reader = res.body.getReader();
+        var dec = new TextDecoder();
+        return (function pump() {
+          return reader.read().then(function (r) {
+            if (r.done) {
+              typing(false);
+              if (!acc) acc = c.err;
+              var hh = loadH(); hh.push({ r: 'd', t: acc }); saveH(hh);
+              return;
+            }
+            acc += dec.decode(r.value, { stream: true });
+            if (t0) { t0.innerHTML = md(acc); var l = log(); if (l) l.scrollTop = l.scrollHeight; }
+            return pump();
+          });
+        })();
+      });
+    }).catch(function () { typing(false); push('doc', say().err); });
+  }
+
+  /* ---------- mount ---------- */
+  function mount() {
+    var box = document.getElementById('ndbox');
+    if (!box) return;
+    if (!built || !box.querySelector('.dc-wrap')) {
+      box.innerHTML = shell();
+      built = true;
+      render();
+      var send = document.getElementById('dcSend');
+      if (send) send.addEventListener('click', function () { var i = document.getElementById('dcQ'); ask(i ? i.value : ''); });
+      var q = document.getElementById('dcQ');
+      if (q) {
+        q.addEventListener('keydown', function (e) {
+          if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); ask(q.value); }
+        });
+        q.addEventListener('input', function () {
+          q.style.height = 'auto';
+          q.style.height = Math.min(96, q.scrollHeight) + 'px';
+        });
+      }
+      box.addEventListener('click', function (e) {
+        var t = (e.target && e.target.closest) ? e.target.closest('.dc-chip') : null;
+        if (t) { ask(t.getAttribute('data-q')); return; }
+        if (e.target && e.target.id === 'dcClear') { saveH([]); left = null; render(); }
+      });
+    } else {
+      render();
+    }
+  }
+
+  function whenVisible() {
+    try {
+      var v8 = document.getElementById('v8');
+      if (v8 && !v8.classList.contains('hide')) mount();
+    } catch (e) {}
+  }
+
+  window.ndMount = mount;
+  document.addEventListener('DOMContentLoaded', function () {
+    whenVisible();
+    try {
+      var v8 = document.getElementById('v8');
+      if (v8 && window.MutationObserver) new MutationObserver(whenVisible).observe(v8, { attributes: true, attributeFilter: ['class'] });
+      if (window.MutationObserver) new MutationObserver(whenVisible).observe(document.documentElement, { attributes: true, attributeFilter: ['lang', 'dir'] });
+    } catch (e) {}
+  });
+  /* applyPro() runs after login and after the PRO check comes back */
+  setTimeout(function () { try { whenVisible(); } catch (e) {} }, 1500);
+})();
