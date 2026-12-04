@@ -38,8 +38,8 @@
    غير برو → 402 `{"error":"pro"}`. خلص الحد → 402 `{"error":"limit"}`.
 
 ## متغيرات اختيارية
-- `GEMINI_MODEL` (افتراضي `gemini-3.8-flash`)
-- `DOCTOR_PRO_DAILY` (افتراضي 10) / `DOCTOR_TRIAL_DAILY` (5) / `DOCTOR_GLOBAL_DAILY` (2000)
+- `GEMINI_MODEL` (افتراضي `gemini-3.5-flash`، والاحتياطي `GEMINI_FALLBACK_MODEL` = `gemini-3.5-flash-lite`)
+- `DOCTOR_PRO_DAILY` (افتراضي 10) / `DOCTOR_TRIAL_DAILY` (2) / `DOCTOR_GLOBAL_DAILY` (2000)
 
 ## التكلفة
 رسالة واحدة ≈ 1450 توكن دخل + 250 خروج. على Gemini 3.8 Flash المدفوع ($0.75/$3.75 لكل مليون)

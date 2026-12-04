@@ -9,9 +9,10 @@
 
 import { createClient } from 'npm:@supabase/supabase-js@2';
 
-const MODEL = Deno.env.get('GEMINI_MODEL') || 'gemini-3.8-flash';
+const MODEL = Deno.env.get('GEMINI_MODEL') || 'gemini-3.5-flash';
+const FALLBACK_MODEL = Deno.env.get('GEMINI_FALLBACK_MODEL') || 'gemini-3.5-flash-lite';
 const PRO_DAILY = Number(Deno.env.get('DOCTOR_PRO_DAILY') || 10);
-const TRIAL_DAILY = Number(Deno.env.get('DOCTOR_TRIAL_DAILY') || 5);
+const TRIAL_DAILY = Number(Deno.env.get('DOCTOR_TRIAL_DAILY') || 2);
 const GLOBAL_DAILY = Number(Deno.env.get('DOCTOR_GLOBAL_DAILY') || 2000);
 const MAX_Q = 300;
 
@@ -181,7 +182,7 @@ Deno.serve(async (req) => {
   const sys = SYS + '\n\nبيانات المستخدم من التطبيق (JSON): ' + context(payload?.ctx);
   const contents: Msg[] = [...history(payload?.hist), { role: 'user', parts: [{ text: q }] }];
 
-  const call = async (withThinking: boolean) => {
+  const call = async (withThinking: boolean, model: string = MODEL): Promise<Response> => {
     const body: Record<string, unknown> = {
       systemInstruction: { parts: [{ text: sys }] },
       contents,
@@ -196,13 +197,18 @@ Deno.serve(async (req) => {
       ],
     };
     return fetch(
-      `https://generativelanguage.googleapis.com/v1beta/models/${MODEL}:streamGenerateContent?alt=sse`,
-      { method: 'POST', headers: { 'Content-Type': 'application/json', 'x-goog-api-key': GKEY }, body: JSON.stringify(body) },
-    );
+      `https://generativelanguage.googleapis.com/v1beta/models/${model}:streamGenerateContent?alt=sse`,
+      { method: 'POST', headers: { 'Content-Type': 'application/json', 'x-goog-api-key': GKEY }, body: JSON.stringify(body), signal: AbortSignal.timeout(25000) },
+    ).catch(() => new Response('timeout', { status: 503 }));
   };
 
   let res = await call(true);
   if (res.status === 400) res = await call(false); // model without thinkingConfig
+  // busy or down -> one try on the lighter model
+  if (res.status === 503 || res.status === 500) {
+    const alt = await call(true, FALLBACK_MODEL);
+    res = alt.status === 400 ? await call(false, FALLBACK_MODEL) : alt;
+  }
   // free-tier daily or per-minute quota exhausted -> same answer as our own cap
   if (res.status === 429) {
     return json(req, 402, { error: 'limit', remaining: 0 }, { 'X-Doc-Remaining': '0' });
