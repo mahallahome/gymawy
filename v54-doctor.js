@@ -60,7 +60,7 @@
   /* ---------- copy ---------- */
   function say() {
     var ar = {
-      intro: 'أهلاً 👋 أنا دكتورك الغذائي في جيماوي. اسألني عن أكلك أو وجباتك أو أي حاجة محتار فيها في التغذية، وأنا شايف بياناتك وهدفك.',
+      intro: 'أهلاً 👋 أنا دكتورك الغذائي في جيماوي، مساعد بالذكاء الاصطناعي شايف بياناتك وهدفك. اسألني عن أكلك أو وجباتك أو أي حاجة محتار فيها في التغذية.',
       ph: 'اكتب سؤالك هنا…',
       send: 'إرسال',
       clear: 'امسح الشات',
@@ -77,7 +77,7 @@
       chips: ['أكل إيه بعد التمرين؟', 'عايز أزوّد وزني', 'بدائل للفراخ', 'البروتين بتاعي قليل', 'أنا جعان بالليل']
     };
     var en = {
-      intro: 'Hi. I am your nutrition doctor in Gymawy. Ask me about your food, your meals, or anything you are unsure about. I can see your data and your goal.',
+      intro: 'Hi. I am your nutrition doctor in Gymawy, an AI assistant that can see your data and your goal. Ask me about your food, your meals, or anything you are unsure about.',
       ph: 'Type your question…',
       send: 'Send',
       clear: 'Clear chat',

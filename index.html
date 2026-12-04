@@ -511,6 +511,7 @@ body main:has(>section#v1.hide) header.hero .hb{margin:0!important;justify-conte
 #v8 .pro>.card:first-of-type h2::before{display:none!important}
 #v8 .doc-mark{width:44px;height:44px;flex:none;border-radius:14px;display:grid;place-items:center;background:color-mix(in srgb,var(--gold) 12%,transparent);border:1px solid color-mix(in srgb,var(--gold) 30%,transparent)}
 #v8 .doc-mark svg{width:24px;height:24px;color:var(--gold)}
+#v8 .doc-ai{display:inline-flex;align-items:center;justify-content:center;font-family:Alexandria,sans-serif;font-size:11px;font-weight:800;letter-spacing:.14em;padding:5px 9px;border-radius:8px;color:var(--gold);background:color-mix(in srgb,var(--gold) 13%,transparent);border:1px solid color-mix(in srgb,var(--gold) 34%,transparent);vertical-align:middle;margin-inline-start:10px;line-height:1}
 #v8 #ndbox .card{margin-top:12px}
 /* ===== v54: doctor chat ===== */
 #ndbox .dc-wrap{margin-top:12px;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:14px 14px 12px;box-shadow:0 1px 2px rgba(0,0,0,.03)}
@@ -748,14 +749,14 @@ body main:has(>section#v1.hide) header.hero .hb{margin:0!important;justify-conte
 </div>
 </div>
 </section>
-<section id="v8" class="hide"><div class="paywall card"></div><div class="pro"><div class="card"><h2><span class="doc-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3v5a4 4 0 0 0 8 0V3"/><path d="M9 12v3a5 5 0 0 0 10 0v-3"/><circle cx="19" cy="5.5" r="2"/></svg></span>دكتور غذائي</h2><div class="note" data-en="Reads your numbers and answers your food and nutrition questions. Not a substitute for a real doctor or dietitian.">بيقرا بياناتك ويجاوبك على أسئلتك في الأكل والتغذية. مش بديل لدكتور أو أخصائي تغذية حقيقي.</div></div><div id="ndbox"></div></div></section>
+<section id="v8" class="hide"><div class="paywall card"></div><div class="pro"><div class="card"><h2><span class="doc-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3v5a4 4 0 0 0 8 0V3"/><path d="M9 12v3a5 5 0 0 0 10 0v-3"/><circle cx="19" cy="5.5" r="2"/></svg></span>دكتور غذائي<span class="doc-ai" aria-label="AI">AI</span></h2><div class="note" data-en="An AI nutrition assistant that reads your numbers and answers your food questions. Not a substitute for a real doctor or dietitian.">مساعد تغذية بالذكاء الاصطناعي بيقرا بياناتك ويجاوبك على أسئلتك في الأكل. مش بديل لدكتور أو أخصائي تغذية حقيقي.</div></div><div id="ndbox"></div></div></section>
 <section id="v4" class="hide">
 <div class="card"><h2>باقتك</h2><div id="plnow"></div></div><div class="card" id="rfbox"></div>
 <details class="card acc" open><summary>عن التطبيق</summary>
 <p><b>جيماوي</b> تطبيق بسيط لأصحاب الجيم. بيحسب السعرات والبروتين اللي محتاجها حسب هدفك، ويطلّعلك وجبات بالجرامات، وفيه حاسبة وجبة ونصائح عن الأكل والتمرين.</p>
 <h3>إزاي بيحسب؟</h3>
 <p>بنستخدم معادلة Mifflin-St Jeor لتقدير احتياجك، والأرقام تقديرية. القيم الغذائية تقريبية لكل 100 جرام، وبتختلف حسب طريقة الطبخ والمنتج.</p>
-<h3>الدكتور الغذائي</h3><p>لما تسأل الدكتور، التطبيق بيبعت سؤالك وملخص بياناتك (السن، الطول، الوزن، هدفك، والسعرات والماكروز) لخدمة Gemini من جوجل عشان تولّد الرد. مفيش اسمك ولا ايميلك ولا رقم تليفونك بيتبعت. الشات بيتخزن على جهازك انت بس، وتقدر تمسحه في أي وقت من زرار «امسح الشات». الخدمة دي مجانية من جوجل، ومعناها إن جوجل ممكن تستخدم الأسئلة والردود إنها تحسّن منتجاتها، وممكن يراجعها مراجعين بشريين. عشان كده متكتبش اسمك ولا رقمك ولا تفاصيل حالتك الطبية في الشات. الردود معلومات عامة عن التغذية، مش تشخيص ولا روشتة ولا بديل لدكتور. ولو عندك أعراض شديدة أو مرض مزمن، سيب الشات وروح لدكتور.</p><h3>مهم تعرفه</h3>
+<h3>الدكتور الغذائي</h3><p>الدكتور الغذائي مساعد بالذكاء الاصطناعي. لما تسأله، التطبيق بيبعت سؤالك وملخص بياناتك (السن، الطول، الوزن، هدفك، والسعرات والماكروز) لخدمة Gemini من جوجل عشان تولّد الرد. مفيش اسمك ولا ايميلك ولا رقم تليفونك بيتبعت. الشات بيتخزن على جهازك انت بس، وتقدر تمسحه في أي وقت من زرار «امسح الشات». الخدمة دي مجانية من جوجل، ومعناها إن جوجل ممكن تستخدم الأسئلة والردود إنها تحسّن منتجاتها، وممكن يراجعها مراجعين بشريين. عشان كده متكتبش اسمك ولا رقمك ولا تفاصيل حالتك الطبية في الشات. الردود معلومات عامة عن التغذية، مش تشخيص ولا روشتة ولا بديل لدكتور. ولو عندك أعراض شديدة أو مرض مزمن، سيب الشات وروح لدكتور.</p><h3>مهم تعرفه</h3>
 <p>التطبيق للمعلومات العامة بس، مش بديل للدكتور أو أخصائي التغذية أو المدرب. لو عندك مرض مزمن أو حامل أو بتتعالج من حاجة، استشر دكتور قبل أي نظام. التطبيق مش موجّه للأطفال.</p>
 <h3>صاحب التطبيق</h3>
 <p>Mohamed Elmasry · الإصدار 1.0</p><p>للدعم والتطوير: <a href="mailto:mohamedelmasry129129@gmail.com">mohamedelmasry129129@gmail.com</a> · <a href="tel:01005891879" dir="ltr">01005891879</a></p>
