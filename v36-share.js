@@ -38,7 +38,7 @@ function scRender(o) {
     scDumbbell(x, 540, 220, 1.1, '#d9a441');
     x.textAlign = 'center'; x.textBaseline = 'alphabetic'; x.direction = 'inherit';
     x.fillStyle = '#d9a441'; x.font = scFont(96);
-    x.fillText(scT('جيماوي', 'جيماوي'), 540, 400);
+    x.fillText('Gymawy', 540, 400);
     x.fillStyle = '#97a39c'; x.font = scFont(30, 500);
     x.fillText('G Y M A W I', 540, 450);
     /* title */
@@ -70,7 +70,7 @@ function scRender(o) {
     x.strokeStyle = 'rgba(217,164,65,.35)'; x.lineWidth = 2;
     x.beginPath(); x.moveTo(340, 1700); x.lineTo(740, 1700); x.stroke();
     x.fillStyle = '#97a39c'; x.font = scFont(34, 500);
-    x.fillText(scT('حمّل تطبيق جيماوي وابدأ رحلتك', 'Get the Gymawi app and start your journey'), 540, 1770);
+    x.fillText(scT('حمّل تطبيق Gymawy وابدأ رحلتك', 'Get the Gymawy app and start your journey'), 540, 1770);
     x.fillStyle = '#d9a441'; x.font = scFont(36);
     x.fillText('gymawy.github.io', 540, 1830);
     return cv;
@@ -157,15 +157,15 @@ function scShare(kind, extra) {
             if (navigator.canShare && navigator.canShare({ files: [file] })) {
                 navigator.share({
                     files: [file],
-                    title: scT('جيماوي', 'Gymawi'),
-                    text: scT('تمريني النهارده على جيماوي 💪', 'My workout on Gymawi 💪')
+                    title: 'Gymawy',
+                    text: scT('تمريني النهارده على Gymawy 💪', 'My workout on Gymawy 💪')
                 }).then(function() { note(''); }).catch(function() { note(''); });
             } else {
                 var a = document.createElement('a');
                 a.href = URL.createObjectURL(blob);
                 a.download = 'gymawi-' + kind + '.png';
                 document.body.appendChild(a); a.click(); a.remove();
-                note(scT('الكارت اتنزل ✅ ارفعه ستوري وعلّم على جيماوي', 'Card downloaded ✅ post it and tag Gymawi'));
+                note(scT('الكارت اتنزل ✅ ارفعه ستوري وعلّم على Gymawy', 'Card downloaded ✅ post it and tag Gymawy'));
             }
         }, 'image/png');
     });
