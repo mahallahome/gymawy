@@ -1,5 +1,5 @@
 /* جيماوي service worker — offline app shell */
-var CACHE = 'gymawi-v29';
+var CACHE = 'gymawi-v30';
 var SHELL = [
   './',
   'index.html', 'gym.html',
@@ -12,7 +12,7 @@ var SHELL = [
   'v50-meals-1000.js', 'meals-2.js', 'v52-weekfix.js', 'v53-figfix.js', 'v54-doctor.js', 'v55-authfix.js', 'v56-polish.js',
   'hero-gym.jpg',
   'manifest.webmanifest',
-  'icon-192.png', 'icon-512.png', 'icon-maskable-512.png', 'apple-touch-icon.png'
+  'icon-192.png', 'favicon-tab.png', 'icon-512.png', 'icon-maskable-512.png', 'apple-touch-icon.png'
 ];
 
 self.addEventListener('install', function(e) {
