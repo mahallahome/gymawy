@@ -41,9 +41,12 @@
     }
     return out.filter(function (s) { return s.t > now + 15000 && s.t < max; });
   }
-  function put(s) {
-    return fetch(RELAY + '/' + topic() + '/' + s.id, { method: 'PUT', headers: { Delay: String(Math.floor(s.t / 1000)), Title: s.title }, body: s.body });
+  function post(o) {
+    o.topic = topic();
+    return fetch(RELAY, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(o) })
+      .then(function (r) { if (!r.ok) throw new Error('relay ' + r.status); return r; });
   }
+  function put(s) { return post({ sequence_id: s.id, title: s.title, message: s.body, delay: String(Math.floor(s.t / 1000)) }); }
   function del(id) { return fetch(RELAY + '/' + topic() + '/' + id, { method: 'DELETE' }); }
   function allIds() {
     var ids = [];
@@ -58,9 +61,13 @@
     return ensureSub().then(function () {
       var want = slots(), keep = {}; want.forEach(function (s) { keep[s.id] = 1; });
       var skipToday = trainedToday() ? 'w' + ymd(new Date()) : null;
-      var jobs = allIds().filter(function (id) { return !keep[id] || id === skipToday; }).map(function (id) { return del(id).catch(function () {}); });
+      var prev = []; try { prev = JSON.parse(localStorage.getItem('gymawi_psched') || '[]'); } catch (e) {}
+      var now = [], sk = skipToday;
+      var jobs = prev.filter(function (id) { return !keep[id] || id === sk; }).map(function (id) { return del(id).catch(function () {}); });
       return Promise.all(jobs).then(function () {
-        return Promise.all(want.filter(function (s) { return s.id !== skipToday; }).map(put));
+        var go = want.filter(function (s) { return s.id !== sk; });
+        go.forEach(function (s) { now.push(s.id); });
+        return Promise.all(go.map(put)).then(function () { try { localStorage.setItem('gymawi_psched', JSON.stringify(now)); } catch (e) {} });
       });
     }).then(function () { window.__pumpPushOn = on; return 'ok'; });
   }
@@ -85,7 +92,7 @@
       Notification.requestPermission().then(function (r) {
         if (r !== 'granted') return rt();
         return ensureSub().then(function () {
-          return fetch(RELAY + '/' + topic(), { method: 'POST', headers: { Title: L('تنبيه تجريبي 🔔', 'Test notification 🔔') }, body: L('التنبيهات شغالة حتى والتطبيق مقفول.', 'Notifications work even with the app closed.') });
+          return post({ title: L('تنبيه تجريبي 🔔', 'Test notification 🔔'), message: L('التنبيهات شغالة حتى والتطبيق مقفول.', 'Notifications work even with the app closed.') });
         }).then(function () { status(L('اتبعت تنبيه تجريبي، هيوصلك خلال ثواني.', 'Test sent. It should arrive within seconds.')); })
           .catch(function () { rt(); });
       });

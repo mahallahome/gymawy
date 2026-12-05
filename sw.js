@@ -51,12 +51,15 @@ self.addEventListener('fetch', function(e) {
 
 /* closed-app reminders: show what the relay delivers */
 self.addEventListener('push', function(e) {
-  var t = 'Pump', b = '';
+  var t = 'Pump', b = '', del = false;
   try {
     var j = e.data ? e.data.json() : null, m = j && j.message;
-    if (j && j.event === 'message' && m) { t = String(m.title || 'Pump').slice(0, 80); b = String(m.message || '').slice(0, 200); }
+    if (m && m.event === 'message_delete') del = true;
+    else if (j && j.event === 'message' && m) { t = String(m.title || 'Pump').slice(0, 80); b = String(m.message || '').slice(0, 200); }
   } catch (x) {}
-  e.waitUntil(self.registration.showNotification(t, { body: b, icon: 'icon-192.png', badge: 'icon-192.png', dir: 'rtl', lang: 'ar', tag: 'pump-reminder' }));
+  /* a push must always show something; a cancel notice shows and closes at once */
+  e.waitUntil(self.registration.showNotification(t, { body: b, icon: 'icon-192.png', badge: 'icon-192.png', dir: 'rtl', lang: 'ar', tag: del ? 'pump-cancel' : 'pump-reminder' })
+    .then(function() { return del ? self.registration.getNotifications({ tag: 'pump-cancel' }).then(function(l) { l.forEach(function(n) { n.close(); }); }) : null; }));
 });
 self.addEventListener('notificationclick', function(e) {
   e.notification.close();
