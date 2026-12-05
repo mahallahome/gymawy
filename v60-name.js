@@ -22,7 +22,7 @@
       var e = hs[i], t = (e.textContent || '').trim();
       if (e.children.length) continue;
       if (t === 'بمب') e.textContent = 'Pump';
-      else if (t === 'بمب برو') e.textContent = 'Pump PRO';
+      else if (t === 'بمب برو') e.textContent = 'Pump';
     }
   }
   function run() {
