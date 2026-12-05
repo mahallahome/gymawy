@@ -1,4 +1,4 @@
-/* Old address: the app moved to /pump/. This worker replaces the old app worker,
+/* Old address: the app moved to https://pump-app.pages.dev This worker replaces the old app worker,
    clears the old app caches and sends any open window to the new address. */
 self.addEventListener('install', function () { self.skipWaiting(); });
 self.addEventListener('activate', function (e) {
@@ -10,9 +10,8 @@ self.addEventListener('activate', function (e) {
     }).then(function (cs) {
       cs.forEach(function (c) {
         try {
-          var u = new URL(c.url), p = u.pathname.replace(/^\/gymawy\//, '/pump/');
-          if (p.indexOf('/pump/') !== 0) p = '/pump/';
-          c.navigate(u.origin + p + (u.search ? u.search + '&moved=1' : '?moved=1') + u.hash);
+          var u = new URL(c.url), p = u.pathname.replace(/^\/gymawy\//, '/');
+          c.navigate('https://pump-app.pages.dev' + p + (u.search ? u.search + '&moved=1' : '?moved=1') + u.hash);
         } catch (x) {}
       });
     })

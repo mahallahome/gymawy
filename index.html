@@ -11,18 +11,27 @@ a.b{display:inline-block;margin-top:8px;padding:14px 28px;border-radius:999px;ba
 </style></head><body><div class="w">
 <h1>Pump</h1>
 <p>التطبيق اتنقل لرابط جديد. بنحوّلك دلوقتي.</p>
-<a class="b" id="go" href="/pump/">افتح بمب</a>
+<a class="b" id="go" href="https://pump-app.pages.dev/">افتح بمب</a>
 </div>
 <script>
 (function(){
-  var u=location.pathname.replace(/^\/gymawy\//,'/pump/');
-  if(u===location.pathname||u.indexOf('/pump/')!==0)u='/pump/';
-  var q=location.search||'';
-  q=q?q+'&moved=1':'?moved=1';
-  var t=u+q+location.hash;
-  document.getElementById('go').href=t;
+  var TARGET='https://pump-app.pages.dev';
+  var path=location.pathname.replace(/^\/(gymawy|pump)\//,'/');
+  var q=location.search||''; q=q?q+'&moved=1':'?moved=1';
+  var hash=location.hash||'';
+  /* first visit only: carry this browser's saved data across (a different address means different storage) */
+  try {
+    var KEYS=['gymawi_log','gymawi_prog','gymawi_gym','gymawi_ramadan','gymawi_shop','gymawi_chl','gymawi_custom','gymawi_badges','gymawi_smart','gymawi_remind','gymawi_remind_fired','gymawi_lw_rest','gymawi_rest','gymawi_w','gymawi_chat','gymawi_h','gymawi_d','gymawi_water','cust','gymawi_lang','gymawi_ref','gymawi_refer','gymawi_refby','gymawi_seen','gymawi_checkin','gymawi'];
+    if(!hash && !localStorage.getItem('pump_exported')){
+      var d={},n=0; KEYS.forEach(function(k){var v=localStorage.getItem(k); if(typeof v==='string'){d[k]=v;n++;}});
+      if(n){ hash='#import='+btoa(unescape(encodeURIComponent(JSON.stringify(d)))).replace(/\+/g,'-').replace(/\//g,'_'); }
+      localStorage.setItem('pump_exported','1');
+    }
+  } catch(e) {}
+  var t=TARGET+path+q+hash;
+  document.getElementById('go').href=TARGET+path+q;
   location.replace(t);
 })();
 </script>
-<noscript><meta http-equiv="refresh" content="0;url=/pump/"></noscript>
+<noscript><meta http-equiv="refresh" content="0;url=https://pump-app.pages.dev/"></noscript>
 </body></html>
