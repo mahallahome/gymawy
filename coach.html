@@ -191,8 +191,8 @@ function drawDash(){
     var last=rows.length?rows[0].day:'—';
     var wRows=rows.filter(function(r){return r.prog&&r.prog.kg;});
     var wTxt=wRows.length?('آخر وزن: '+wRows[0].prog.kg+' كجم'):'';
-    h+='<div class="it"><div><b>'+esc(m.email||m.user_id.slice(0,8))+'</b><br><em>انضم '+(m.joined_at||'').slice(0,10)+' · آخر نشاط: '+last+(wTxt?' · '+wTxt:'')+'</em></div>'+
-       '<button class="o s" onclick="showMember(\''+m.user_id+'\')">التفاصيل</button></div>';
+    h+='<div class="it"><div><b>'+esc(m.email||m.user_id.slice(0,8))+'</b><br><em>انضم '+esc((m.joined_at||'').slice(0,10))+' · آخر نشاط: '+esc(last)+(wTxt?' · '+esc(wTxt):'')+'</em></div>'+
+       '<button class="o s" onclick="showMember(\''+esc(String(m.user_id).replace(/[^0-9a-f-]/gi,''))+'\')">التفاصيل</button></div>';
   });
   $('mlist').innerHTML=h;
   $('mdetail').className='c hide';
@@ -208,13 +208,13 @@ function showMember(u){
   var w=rows.filter(function(r){return r.prog&&r.prog.kg;});
   if(w.length){
     var first=w[w.length-1],last=w[0],chg=Math.round((last.prog.kg-first.prog.kg)*10)/10;
-    h+='<h3>الوزن</h3><div class="stats"><div><b>'+last.prog.kg+'</b><span>حالي (كجم)</span></div><div><b>'+(chg>0?'+':'')+chg+'</b><span>التغير</span></div><div><b>'+w.length+'</b><span>تسجيلة</span></div></div>';
+    h+='<h3>الوزن</h3><div class="stats"><div><b>'+esc(last.prog.kg)+'</b><span>حالي (كجم)</span></div><div><b>'+(chg>0?'+':'')+chg+'</b><span>التغير</span></div><div><b>'+w.length+'</b><span>تسجيلة</span></div></div>';
   }
   /* measurements */
   var mrows=rows.filter(function(r){return r.prog&&r.prog.meas;});
   if(mrows.length){
     var me=mrows[0].prog.meas;
-    h+='<h3>أحدث المقاسات (سم)</h3><p class="sub">'+Object.keys(me).map(function(k){return k+': '+me[k];}).join(' · ')+'</p>';
+    h+='<h3>أحدث المقاسات (سم)</h3><p class="sub">'+Object.keys(me).map(function(k){return esc(k)+': '+esc(me[k]);}).join(' · ')+'</p>';
   }
   /* workouts */
   var wl=rows.filter(function(r){return r.log&&r.log.length;}).slice(0,14);
@@ -223,8 +223,8 @@ function showMember(u){
   wl.forEach(function(r){
     var vol=0;
     r.log.forEach(function(ex){ex.sets.forEach(function(s){vol+=(+s[0]||0)*(+s[1]||0);});});
-    h+='<div class="it"><div><b>'+r.day+'</b><br><em>'+r.log.map(function(ex){
-      return esc(ex.n)+' ('+ex.sets.map(function(s){return s[0]+'×'+s[1];}).join(' · ')+')';
+    h+='<div class="it"><div><b>'+esc(r.day)+'</b><br><em>'+r.log.map(function(ex){
+      return esc(ex.n)+' ('+ex.sets.map(function(s){return esc(s[0])+'×'+esc(s[1]);}).join(' · ')+')';
     }).join('<br>')+'</em></div><div class="tag">'+Math.round(vol)+' كجم</div></div>';
   });
   $('mdbody').innerHTML=h;
