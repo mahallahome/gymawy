@@ -13,6 +13,9 @@
       $('acctH').textContent = T('حسابي', 'My account');
       $('acctP').textContent = T('نزّل نسخة من بياناتك المحفوظة على حسابك: الاشتراك، التمارين والأوزان، التحدي، وطلبات الدفع. من غير صور التحويل.', 'Download a copy of the data saved on your account: subscription, workouts and weights, challenge and payment requests. Receipt images are not included.');
       $('acctBtn').textContent = T('نزّل بياناتي', 'Download my data');
+      $('acctDelP').textContent = T('لو عايز تحذف حسابك: هنحذف حسابك وبياناته على السيرفر (تسجيلاتك وسجلاتك والتحدي). الحذف مش فوري، بيتم يدوي بعد ما نستلم طلبك. ومسح بيانات الجهاز زرار منفصل في سياسة الخصوصية تحت، وبيمسح اللي على موبايلك بس.', 'To delete your account: we will delete your account and its data on the server (check-ins, logs, challenge). Deletion is not instant, it is done by hand after we receive your request. Clearing device data is a separate button in the privacy policy below and only clears what is on your phone.');
+      var a = $('acctDel'); a.textContent = T('اطلب حذف حسابي', 'Request account deletion');
+      a.href = 'mailto:mohamedelmasry129129@gmail.com?subject=' + encodeURIComponent('طلب حذف حساب Gymawy') + '&body=' + encodeURIComponent('أرجو حذف حسابي وبياناته.\nإيميل الحساب: ' + email() + '\n(ابعت الرسالة من نفس إيميل الحساب)');
     }
   }
   function rows(tok, path) {
@@ -43,7 +46,7 @@
   var v4 = $('v4');
   if (v4 && !$('acctCard')) {
     var d = document.createElement('div'); d.id = 'acctCard'; d.className = 'card hide';
-    d.innerHTML = '<h2 id="acctH"></h2><div class="note" dir="ltr" id="acctMail" style="text-align:start"></div><p class="note" id="acctP"></p><button class="btn out" id="acctBtn" onclick="acExport(this)"></button><div id="acctMsg" class="note"></div>';
+    d.innerHTML = '<h2 id="acctH"></h2><div class="note" dir="ltr" id="acctMail" style="text-align:start"></div><p class="note" id="acctP"></p><button class="btn out" id="acctBtn" onclick="acExport(this)"></button><div id="acctMsg" class="note"></div><p class="note" id="acctDelP" style="margin-top:18px"></p><a class="btn out" id="acctDel" style="display:block;text-align:center;text-decoration:none;box-sizing:border-box"></a>';
     v4.insertBefore(d, v4.firstChild);
   }
   var ot = window.tab;
