@@ -15,10 +15,24 @@
     var list = [], n; while ((n = w.nextNode())) list.push(n);
     for (var i = 0; i < list.length; i++) list[i].nodeValue = fix(list[i].nodeValue);
   }
+  /* Arabic wordmark reads smaller than Latin at the same size; scale brand headings up once */
+  function scaleBrand() {
+    var hs = document.querySelectorAll('h1,h2');
+    for (var i = 0; i < hs.length; i++) {
+      var e = hs[i]; if (e.__pumpScaled) continue;
+      var t = (e.textContent || '').trim(), m = 0;
+      if (t === 'بمب' || t === 'Pump') m = 1.32;
+      else if (t === 'بمب برو' || t === 'Pump PRO' || t === 'بمب PRO') m = 1.2;
+      if (!m) continue;
+      e.__pumpScaled = 1;
+      e.style.fontSize = (parseFloat(getComputedStyle(e).fontSize) * m) + 'px';
+      e.style.lineHeight = '1.15';
+    }
+  }
   function run() {
     try {
       if (dirty(document.title)) document.title = fix(document.title);
-      if (document.body) walk(document.body);
+      if (document.body) { walk(document.body); scaleBrand(); }
     } catch (e) {}
   }
   var t = null;
