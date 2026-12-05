@@ -15,18 +15,14 @@
     var list = [], n; while ((n = w.nextNode())) list.push(n);
     for (var i = 0; i < list.length; i++) list[i].nodeValue = fix(list[i].nodeValue);
   }
-  /* Arabic wordmark reads smaller than Latin at the same size; scale brand headings up once */
+  /* Wordmark stays Latin: headings that carry only the brand read "Pump" at their original size */
   function scaleBrand() {
     var hs = document.querySelectorAll('h1,h2');
     for (var i = 0; i < hs.length; i++) {
-      var e = hs[i]; if (e.__pumpScaled) continue;
-      var t = (e.textContent || '').trim(), m = 0;
-      if (t === 'بمب' || t === 'Pump') m = 1.32;
-      else if (t === 'بمب برو' || t === 'Pump PRO' || t === 'بمب PRO') m = 1.2;
-      if (!m) continue;
-      e.__pumpScaled = 1;
-      e.style.fontSize = (parseFloat(getComputedStyle(e).fontSize) * m) + 'px';
-      e.style.lineHeight = '1.15';
+      var e = hs[i], t = (e.textContent || '').trim();
+      if (e.children.length) continue;
+      if (t === 'بمب') e.textContent = 'Pump';
+      else if (t === 'بمب برو') e.textContent = 'Pump PRO';
     }
   }
   function run() {
