@@ -1,4 +1,4 @@
-/* Gymawy: "حسابي" card with data export (member's own rows only) */
+/* Pump: "حسابي" card with data export (member's own rows only) */
 (function () {
   if (window.__acDone) return; window.__acDone = 1;
   function T(a, e) { return (typeof LANG !== 'undefined' && LANG === 'en') ? e : a; }
@@ -15,7 +15,7 @@
       $('acctBtn').textContent = T('نزّل بياناتي', 'Download my data');
       $('acctDelP').textContent = T('لو عايز تحذف حسابك: هنحذف حسابك وبياناته على السيرفر (تسجيلاتك وسجلاتك والتحدي). الحذف مش فوري، بيتم يدوي بعد ما نستلم طلبك. ومسح بيانات الجهاز زرار منفصل في سياسة الخصوصية تحت، وبيمسح اللي على موبايلك بس.', 'To delete your account: we will delete your account and its data on the server (check-ins, logs, challenge). Deletion is not instant, it is done by hand after we receive your request. Clearing device data is a separate button in the privacy policy below and only clears what is on your phone.');
       var a = $('acctDel'); a.textContent = T('اطلب حذف حسابي', 'Request account deletion');
-      a.href = 'mailto:mohamedelmasry129129@gmail.com?subject=' + encodeURIComponent('طلب حذف حساب Gymawy') + '&body=' + encodeURIComponent('أرجو حذف حسابي وبياناته.\nإيميل الحساب: ' + email() + '\n(ابعت الرسالة من نفس إيميل الحساب)');
+      a.href = 'mailto:mohamedelmasry129129@gmail.com?subject=' + encodeURIComponent('طلب حذف حساب بمب') + '&body=' + encodeURIComponent('أرجو حذف حسابي وبياناته.\nإيميل الحساب: ' + email() + '\n(ابعت الرسالة من نفس إيميل الحساب)');
     }
   }
   function rows(tok, path) {
@@ -37,7 +37,7 @@
       ]).then(function (x) {
         var out = { exported_at: new Date().toISOString(), email: email(), subscription: x[0], payment_requests: x[1], checkins: x[2], preferences: x[3], member_logs: x[4], challenge: x[5] };
         var blob = new Blob([JSON.stringify(out, null, 2)], { type: 'application/json' });
-        var a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'gymawy-my-data.json';
+        var a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'pump-my-data.json';
         document.body.appendChild(a); a.click(); setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 1500);
         m.textContent = T('تم تنزيل الملف ✅', 'File downloaded ✅'); b.disabled = false;
       });

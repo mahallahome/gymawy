@@ -38,7 +38,7 @@ function scRender(o) {
     scDumbbell(x, 540, 220, 1.1, '#d9a441');
     x.textAlign = 'center'; x.textBaseline = 'alphabetic'; x.direction = 'inherit';
     x.fillStyle = '#d9a441'; x.font = scFont(96);
-    x.fillText('Gymawy', 540, 400);
+    x.fillText('Pump', 540, 400);
     x.fillStyle = '#97a39c'; x.font = scFont(30, 500);
     x.fillText('G Y M A W I', 540, 450);
     /* title */
@@ -70,9 +70,9 @@ function scRender(o) {
     x.strokeStyle = 'rgba(217,164,65,.35)'; x.lineWidth = 2;
     x.beginPath(); x.moveTo(340, 1700); x.lineTo(740, 1700); x.stroke();
     x.fillStyle = '#97a39c'; x.font = scFont(34, 500);
-    x.fillText(scT('حمّل تطبيق Gymawy وابدأ رحلتك', 'Get the Gymawy app and start your journey'), 540, 1770);
+    x.fillText(scT('حمّل تطبيق بمب وابدأ رحلتك', 'Get the Pump app and start your journey'), 540, 1770);
     x.fillStyle = '#d9a441'; x.font = scFont(36);
-    x.fillText('gymawy.github.io', 540, 1830);
+    x.fillText('mahallahome.github.io/gymawy', 540, 1830);
     return cv;
 }
 
@@ -153,17 +153,17 @@ function scShare(kind, extra) {
         var cv = scRender(data);
         cv.toBlob(function(blob) {
             if (!blob) { note(''); return; }
-            var file = new File([blob], 'gymawi-' + kind + '.png', { type: 'image/png' });
+            var file = new File([blob], 'pump-' + kind + '.png', { type: 'image/png' });
             if (navigator.canShare && navigator.canShare({ files: [file] })) {
                 navigator.share({
                     files: [file],
-                    title: 'Gymawy',
-                    text: scT('تمريني النهارده على Gymawy 💪', 'My workout on Gymawy 💪')
+                    title: 'Pump',
+                    text: scT('تمريني النهارده على بمب 💪', 'My workout on Pump 💪')
                 }).then(function() { note(''); }).catch(function() { note(''); });
             } else {
                 var a = document.createElement('a');
                 a.href = URL.createObjectURL(blob);
-                a.download = 'gymawi-' + kind + '.png';
+                a.download = 'pump-' + kind + '.png';
                 document.body.appendChild(a); a.click(); a.remove();
                 note(scT('الكارت اتنزل ✅ ارفعه ستوري وعلّم على Gymawy', 'Card downloaded ✅ post it and tag Gymawy'));
             }

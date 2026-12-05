@@ -1,4 +1,4 @@
-/* Gymawy: daily ring drawings + short confirmation after logging */
+/* Pump: daily ring drawings + short confirmation after logging */
 (function () {
   if (window.__rgDone) return; window.__rgDone = 1;
   function T(a, e) { return (typeof LANG !== 'undefined' && LANG === 'en') ? e : a; }

@@ -1,4 +1,4 @@
-/* Gymawy: forgot password link + new password screen */
+/* Pump: forgot password link + new password screen */
 (function () {
   var H = location.hash || '', REC = window.__rpRec || null;
   if (!REC && H.indexOf('type=recovery') > -1 && H.indexOf('access_token=') > -1) {
