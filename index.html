@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Pump · بمب</title><meta name="theme-color" content="#101814">
-<link rel="icon" href="favicon-tab.png">
+<meta name="robots" content="noindex">
 <style>
 html,body{margin:0;background:#101814;color:#f3efe3;font-family:system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif}
 .w{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:28px;text-align:center;gap:14px}
@@ -11,18 +11,14 @@ a.b{display:inline-block;margin-top:8px;padding:14px 28px;border-radius:999px;ba
 </style></head><body><div class="w">
 <h1>Pump</h1>
 <p>التطبيق اتنقل لرابط جديد. بنحوّلك دلوقتي.</p>
-<a class="b" id="go" href="/pump/">افتح بمب</a>
+<a class="b" id="go" href="https://pump-app.pages.dev/">افتح بمب</a>
 </div>
 <script>
 (function(){
-  var u=location.pathname.replace(/^\/gymawy\//,'/pump/');
-  if(u===location.pathname||u.indexOf('/pump/')!==0)u='/pump/';
-  var q=location.search||'';
-  q=q?q+'&moved=1':'?moved=1';
-  var t=u+q+location.hash;
-  document.getElementById('go').href=t;
-  location.replace(t);
+  var u='https://pump-app.pages.dev/'+(location.search||'')+(location.hash||'');
+  document.getElementById('go').href=u;
+  location.replace(u);
 })();
 </script>
-<noscript><meta http-equiv="refresh" content="0;url=/pump/"></noscript>
+<noscript><meta http-equiv="refresh" content="0;url=https://pump-app.pages.dev/"></noscript>
 </body></html>
