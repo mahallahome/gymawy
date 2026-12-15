@@ -5,8 +5,8 @@
       the user applies with one tap (observation tone + specialist note).
    3) Plateau swaps: stuck exercise -> concrete alternatives from the app's
       own library; one-tap swap inside a custom plan.
-   Section v19 "مدربك الذكي 🧠", PRO-gated via the standard pattern.
-   No AI branding: Arabic copy says اقتراحات ذكية / مدربك الذكي. */
+   Section v19 "مساعد التمرين الذكي 🧠", PRO-gated via the standard pattern.
+   No AI branding: Arabic copy says اقتراحات ذكية / مساعد التمرين الذكي. */
 (function () {
   'use strict';
   function L(ar, en) { return (typeof LANG !== 'undefined' && LANG === 'en') ? en : ar; }
@@ -143,7 +143,7 @@
   window.smDraw = function () {
     var box = document.getElementById('smbox');
     if (!box) return;
-    var s = smartLoad(), h = '<div class="card"><h2>' + L('مدربك الذكي', 'Your smart coach') + ' 🧠</h2>' +
+    var s = smartLoad(), h = '<div class="card"><h2>' + L('مساعد التمرين الذكي', 'Your smart coach') + ' 🧠</h2>' +
       '<p class="mute" style="font-size:13px">' +
       L('بيقرا سجلاتك وبيعدّل اقتراحاته كل ما تتمرن أكتر — من غير أي شغل منك.', 'It reads your logs and keeps tuning its suggestions the more you train — no work needed from you.') +
       '</p>';

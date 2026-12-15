@@ -179,6 +179,7 @@ function rmDraw() {
         /* training tips */
         html += '<div class="card"><h2>' + rmT('التمرين في الصيام', 'Training while fasting') + '</h2>' +
             '<div class="it"><div>' + rmT('أفضل وقت: قبل الإفطار بساعة أو بعد التراويح', 'Best time: an hour before iftar or after taraweeh') + '</div></div>' +
+            '<div class="it" style="border-color:#5a3a1a"><div><b>' + rmT('لو عندك سكري، ضغط، حمل، أو بتاخد أدوية يومية', 'If you have diabetes, blood pressure, are pregnant, or take daily medication') + '</b><br>' + rmT('متتمرنش قبل الإفطار، وتمرّن بعد الإفطار بساعتين على الأقل، واتأكد من دكتورك الأول إن الصيام والتمرين مناسبين لحالتك.', 'Do not train before iftar; train at least two hours after it, and check with your doctor first that fasting and training suit your condition.') + '</div></div>' +
             '<div class="it"><div>' + rmT('قلّل الحجم ٢٠-٣٠٪ وثبّت الأوزان', 'Cut volume 20-30%, keep the weights') + '</div></div>' +
             '<div class="it"><div>' + rmT('الكارديو الخفيف يبقى بعد الإفطار', 'Keep light cardio after iftar') + '</div></div>' +
             '<div class="it"><div>' + rmT('سجّل تمارينك عادي في تبويبة سجلي', 'Log your workouts as usual in the Log tab') + '</div></div></div>';

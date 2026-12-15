@@ -29,7 +29,7 @@ function gmUid(tok) {
 function gmJoin() {
     var inp = $('gmcode'), code = inp ? inp.value.trim().toUpperCase() : '';
     if (code.length < 4) {
-        GMMSG = gmT('اكتب كود الجيم اللي مدربك ادّاهولك.', 'Enter the gym code your coach gave you.');
+        GMMSG = gmT('اكتب كود الجيم اللي مساعد التمرين ادّاهولك.', 'Enter the gym code your training assistant gave you.');
         gmDraw();
         return;
     }
@@ -51,7 +51,7 @@ function gmJoin() {
                 GMMSG = gmT('تمام ✅ انت دلوقتي في ', 'Done ✅ you joined ') + name;
                 gmSync();
             } else {
-                GMMSG = gmT('الكود ده مش صح — اتأكد منه مع مدربك.', 'This code is not valid — check it with your coach.');
+                GMMSG = gmT('الكود ده مش صح — اتأكد منه مع مساعد التمرين.', 'This code is not valid — check it with your training assistant.');
             }
             gmDraw();
         }).catch(function() {
@@ -98,7 +98,7 @@ function gmSync(silent) {
     var f = gmFlag();
     if (!f || GMSYNCING) return;
     GMSYNCING = true;
-    if (!silent) { GMMSG = gmT('بنزامن بياناتك مع مدربك…', 'Syncing with your coach…'); gmDraw(); }
+    if (!silent) { GMMSG = gmT('بنزامن بياناتك مع مساعد التمرين…', 'Syncing with your training assistant…'); gmDraw(); }
     pwTok().then(function(tok) {
         if (!tok) { GMSYNCING = false; if (!silent) { GMMSG = gmT('سجّل دخولك الأول.', 'Sign in first.'); gmDraw(); } return; }
         var uid = gmUid(tok);
@@ -113,7 +113,7 @@ function gmSync(silent) {
             if (r.ok || r.status === 201) {
                 f.last = new Date().toISOString();
                 gmSetFlag(f);
-                GMMSG = gmT('اتزامنت ✅ مدربك يقدر يشوف تقدمك دلوقتي.', 'Synced ✅ your coach can see your progress now.');
+                GMMSG = gmT('اتزامنت ✅ مساعد التمرين يقدر يشوف تقدمك دلوقتي.', 'Synced ✅ your training assistant can see your progress now.');
             } else {
                 GMMSG = gmT('المزامنة ما تمتش — ممكن تحتاج اشتراك برو شغال.', 'Sync failed — an active Pro subscription may be required.');
             }
@@ -128,7 +128,7 @@ function gmSync(silent) {
 
 function gmLeave() {
     gmSetFlag(null);
-    GMMSG = gmT('اتشال الجيم من جهازك. بياناتك اللي اتزامنت قبل كده بتفضل عند المدرب.', 'Gym removed from this device. Data already synced stays with the coach.');
+    GMMSG = gmT('اتشال الجيم من جهازك. بياناتك اللي اتزامنت قبل كده بتفضل عند مساعد التمرين.', 'Gym removed from this device. Data already synced stays with the training assistant.');
     gmDraw();
 }
 
@@ -139,7 +139,7 @@ function gmDraw() {
     var sess = pwSess();
     var html = '';
     html += '<div class="card"><h2>' + gmT('جيمي 🏟️', 'My gym 🏟️') + '</h2>' +
-        '<p class="sub">' + gmT('ادخل بكود الجيم ومدربك يتابع تمارينك ووزنك ومقاساتك. صورك بتفضل على جهازك بس.', 'Join with a gym code and your coach follows your workouts, weight and measurements. Your photos stay on your device.') + '</p></div>';
+        '<p class="sub">' + gmT('ادخل بكود الجيم ومساعد التمرين يتابع تمارينك ووزنك ومقاساتك. صورك بتفضل على جهازك بس.', 'Join with a gym code and your training assistant follows your workouts, weight and measurements. Your photos stay on your device.') + '</p></div>';
 
     if (!sess) {
         html += '<div class="card"><p class="sub">' + gmT('محتاج حساب الأول — سجّل من تبويب أسبوعي (في المزيد) وبعدين ارجع هنا.', 'You need an account first — sign in from the Weekly tab (in More), then come back here.') + '</p></div>';
